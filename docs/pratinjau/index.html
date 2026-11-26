@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ringkasan pimpinan · Satu Kampus</title>
+    <link rel="icon" href="aset/ugm.png" />
+    <link rel="stylesheet" href="gaya.css" />
+    <script src="data.js" defer></script>
+    <script src="dasbor.js" defer></script>
+  </head>
+  <body>
+    <a href="#utama" class="skip">Ke isi utama</a>
+    <aside id="sidebar">
+      <a href="#ringkasan" class="brand"
+        ><img src="aset/ugm.png" alt="Lambang UGM" /><span
+          >Satu Kampus<small>Universitas Gadjah Mada</small></span
+        ></a
+      >
+      <nav aria-label="Menu utama">
+        <small>RUANG PIMPINAN</small>
+        <div id="navUtama"></div>
+        <small>DATA & ANALISIS</small>
+        <div id="navData"></div>
+      </nav>
+      <div class="sidefoot">
+        <button id="panduan"><i data-i="question"></i>Panduan dasbor</button>
+        <div class="profile">
+          <b class="avatar">PR</b
+          ><span>Pimpinan Universitas<small>Akses demonstrasi</small></span>
+        </div>
+      </div>
+    </aside>
+    <button id="shade" aria-label="Tutup navigasi" hidden></button>
+    <div id="workspace">
+      <header class="top">
+        <div class="crumb">
+          <button id="menu" aria-label="Buka navigasi" aria-expanded="false">
+            <i data-i="list"></i></button
+          ><img class="mobilebrand" src="aset/ugm.png" alt="UGM" /><i
+            data-i="house"
+          ></i
+          ><span>Ruang kerja</span><i data-i="caret-right"></i
+          ><strong id="crumbName">Ringkasan</strong>
+        </div>
+        <span class="prototype"
+          ><b></b>Prototipe riset — bukan sistem resmi UGM</span
+        >
+      </header>
+      <main id="utama" tabindex="-1"></main>
+      <footer>Universitas Gadjah Mada <span>·</span> Satu Kampus</footer>
+    </div>
+    <dialog id="detail">
+      <div id="dialogIsi"></div>
+      <button class="close" aria-label="Tutup dialog">
+        <i data-i="x"></i>
+      </button>
+    </dialog>
+  </body>
+</html>
