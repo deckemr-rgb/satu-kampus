@@ -16,6 +16,14 @@ Pimpinan dapat menilai celah UKT Rp0, pilihan sumber pendanaan dan konsekuensi p
 
 ## Temuan
 
+### Pembaruan 27 November 2026
+
+S1a selesai. Runtime Node 24.22.3 berada dalam folder proyek. Kerangka Next.js sudah menjalankan lima layar, komponen Angka dan alur contoh S0 dengan identitas UGM. Empat tes unit dan dua tes browser lulus, serta build produksi berhasil dengan koneksi keluar diblokir. [Laporan S1a](laporan/S1a.md) · [Tangkapan layar](shots/S1a/INDEX.md)
+
+Tahap aktif berikutnya adalah S1b untuk seed, data agregat, konektor dan snapshot. Cakupan tarif Profesi masih perlu diselesaikan sebelum kalibrasi seluruh jenjang.
+
+### Catatan awal S0
+
 Node pada PATH adalah v22.23.0. Pemasangan kerangka menunggu tahap S1a dan pemilihan runtime 24.x. Berkas tarif memuat 861 baris dengan tiga nilai jenjang. SK mencantumkan tarif Profesi pada lampiran tersendiri.
 
 ## Catatan keputusan
