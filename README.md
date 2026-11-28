@@ -25,6 +25,7 @@ Pada checkout baru, gunakan Node sesuai `.nvmrc`, lalu jalankan `npm ci` dan `np
 | Contoh berkas impor CSV               | `npm run data:contoh-impor` |
 | Tarik snapshot dari konektor terpilih | `npm run data:tarik`        |
 | Server REST tiruan lokal              | `npm run server:tiruan`     |
+| Ringkasan lima paket dan uji tekanan  | `npm run sim:paket`         |
 
 Jalankan `npm run db:seed` sekali sebelum membuka aplikasi. Buka `/demo` untuk masuk ke ringkasan, dan `/demo/sumber-data` untuk status konektor dan snapshot. Server pengembangan memakai port 3000 secara bawaan. Jika dipakai, pilih port kosong dengan `npm run dev -- -p 3101`. Tes browser mengelola server produksi sendiri dan membutuhkan port 3100 kosong.
 
@@ -41,3 +42,7 @@ npm run data:tarik
 ```
 
 Folder impor wajib berisi `manifest.json` yang menyatakan satuan nominal (`rupiah`, `ribu`, `juta`, `miliar`) dan format angka (`id-ID` atau `polos`) per berkas. Baris rusak dilaporkan dengan nomor baris dan seluruh impor ditolak. Kolom data per orang (NIM, NIK, NIP, email, dan sejenisnya) ditolak. Isi yang sama dengan snapshot lama tidak membuat snapshot baru.
+
+## Mesin hitung
+
+`src/lib/simulator` berisi fungsi murni `hitungCelah`, `hitungSkenario`, `ujiTekanan` dan `ringkasPaket`. Masukannya `DataBasis` dari snapshot dan skenario eksplisit, keluarannya selalu memuat kedua mode peluncuran dengan jejak rumus dan input pada setiap angka. Paket awal ada di `src/fitur/ukt/paket.ts`. `npm run sim:paket` mencetak ringkasan paket pada data seed tanpa DB dan tanpa jaringan.

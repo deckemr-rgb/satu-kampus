@@ -17,7 +17,8 @@
     "db:seed": "tsx scripts/seed.mts",
     "data:tarik": "tsx scripts/tarik.mts",
     "data:contoh-impor": "tsx scripts/contoh-impor.mts",
-    "server:tiruan": "tsx scripts/server-tiruan.mts"
+    "server:tiruan": "tsx scripts/server-tiruan.mts",
+    "sim:paket": "tsx scripts/ringkas-paket.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",
