@@ -345,37 +345,3 @@ export function Operasional() {
     </>
   );
 }
-export function Sumber() {
-  return (
-    <>
-      <Kepala
-        judul="Sumber data"
-        pilihTahun={false}
-        teks="Asal angka dan periode yang digunakan dalam dasbor."
-      />
-      <section className="panel">
-        <h2>Jejak sumber</h2>
-        <ul className="sourcelist">
-          <li>
-            <a href={laporan}>Laporan Keuangan Konsolidasian UGM 2024</a> ·
-            angka tahun buku 2023 dan 2024.
-          </li>
-          <li>
-            <a href="https://data.ugm.ac.id/">Data UGM</a> · mahasiswa aktif
-            tahun akademik 2025/2026.
-          </li>
-          <li>
-            <a href="https://ppds.fkkmk.ugm.ac.id/wp-content/uploads/sites/95/2026/04/UKT-2025.pdf">
-              SK Rektor 666/2025
-            </a>{" "}
-            · tarif program profesi dan pascasarjana.
-          </li>
-        </ul>
-        <p>
-          Snapshot desain S0 · 26 November 2026. Pola bulanan dan proyeksi UKT
-          menggunakan asumsi contoh lokal.
-        </p>
-      </section>
-    </>
-  );
-}

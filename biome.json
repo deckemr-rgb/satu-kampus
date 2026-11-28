@@ -15,7 +15,8 @@
       "!!.local",
       "!!.next",
       "!!package-lock.json",
-      "!!next-env.d.ts"
+      "!!next-env.d.ts",
+      "!!drizzle/meta"
     ]
   },
   "formatter": {

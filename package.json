@@ -2,6 +2,7 @@
   "name": "satu-kampus",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
     "build": "next build",
@@ -11,7 +12,12 @@
     "check": "tsc --noEmit && biome check && vitest run",
     "test:e2e": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
     "pw:install": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium",
-    "precheck": "next typegen"
+    "precheck": "next typegen",
+    "db:generate": "drizzle-kit generate",
+    "db:seed": "tsx scripts/seed.mts",
+    "data:tarik": "tsx scripts/tarik.mts",
+    "data:contoh-impor": "tsx scripts/contoh-impor.mts",
+    "server:tiruan": "tsx scripts/server-tiruan.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",

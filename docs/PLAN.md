@@ -8,13 +8,19 @@ Pimpinan dapat menilai celah UKT Rp0, pilihan sumber pendanaan dan konsekuensi p
 
 - S0. Desain dibaca, sumber dicocokkan, lingkungan diperiksa. [Spesifikasi](SPEC.md), [arsitektur](ARCHITECTURE.md), [draf instruksi proyek](AGENTS.draft.md) dan [laporan](laporan/S0.md) tersedia.
 - Atas permintaan visual pada percakapan ini, [pratinjau lokal](pratinjau/index.html) dapat dipakai untuk meninjau tata letak dan interaksi. Implementasi aplikasi Next.js dimulai di S1a.
-- S1a → S1b. Siapkan Node 24 dan kerangka, lalu validasi snapshot, pemetaan CSV, seed dan kalibrasi. Bereskan cakupan tarif Profesi sebelum kalibrasi pendapatan seluruh jenjang.
+- ✓ S1a → ✓ S1b. Kerangka, data, konektor, snapshot, seed dan kalibrasi selesai. Tarif Profesi masih Estimasi (keputusan pemilik ditunggu).
 - S2a → S2b. Tulis tes merah dari contoh hitung tangan. Implementasikan mesin terlebih dahulu, lalu penyusunan, penyimpanan, perbandingan, dan ekspor skenario.
 - S3 → S4. Hubungkan operasional dan ringkasan, lalu kurasi sedikitnya 15 sumber pendanaan dan cegah hitung ganda.
 - S5 → S6. Pasang AI simulasi dan penjaga angka, otorisasi, audit, CSP, dan konektor tiruan.
 - S7 → S8. Ukur aksesibilitas, waktu hitung, cetak serta alur rapat. Tambahkan modul P1 dan P2.
 
 ## Temuan
+
+### Pembaruan 28 November 2026
+
+S1b selesai. Seed deterministik (SHA-256 dump kanonik sama di tiga proses terpisah), semua target kalibrasi §6.2 lulus, dan tes kontrak lulus untuk Dummy, dua format Csv, serta Rest ke server tiruan. Halaman Sumber data membaca snapshot aktif dari SQLite. 55 tes unit dan 3 tes browser lulus, dan build berhasil tanpa jaringan. [Laporan S1b](laporan/S1b.md) · [Tangkapan layar](shots/S1b/INDEX.md)
+
+Temuan: batas kalibrasi §6.2 saling menekan. Agar SPP+UKT seluruh jenjang tetap dalam ±3%, UKT S1 reguler harus berada di bagian bawah rentang tarif, S2/S3 di bawah proporsi lama (masih dalam ±2 pp), dan tarif IUP turun ke batas Rp20 jt. Tahap aktif berikutnya adalah S2a (mesin hitung, TDD).
 
 ### Pembaruan 27 November 2026
 
@@ -27,6 +33,8 @@ Tahap aktif berikutnya adalah S1b untuk seed, data agregat, konektor dan snapsho
 Node pada PATH adalah v22.23.0. Pemasangan kerangka menunggu tahap S1a dan pemilihan runtime 24.x. Berkas tarif memuat 861 baris dengan tiga nilai jenjang. SK mencantumkan tarif Profesi pada lampiran tersendiri.
 
 ## Catatan keputusan
+
+- 28 November (S1b): kontrak konektor ditambah `prodi()`, `tahunAkademik()`, `posisi()` tanpa parameter, dan `label` per baris tarif/posisi. Tarif Profesi berlabel Estimasi sampai lampiran SK diekstrak. Impor CSV menolak seluruh berkas bila ada satu galat. Tarikan dengan hash isi yang sama mengaktifkan kembali snapshot lama. Proyek memakai ESM (`"type": "module"`) dan TypeScript target ES2022.
 
 - Instruksi pengguna tanggal 26 November menetapkan logo dan palet UGM. Ketentuan visual lama pada dokumen masukan digantikan khusus untuk prototipe ini. Identitas riset tetap tercantum.
 - Folder tujuan mengikuti §5, yaitu `E:\satu-kampus`. Bahan asli tetap berada di folder dengan spasi.

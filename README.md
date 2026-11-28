@@ -1,6 +1,6 @@
 # Satu Kampus
 
-Dasbor tata kelola Universitas Gadjah Mada. Pada S1a, aplikasi Next.js menyediakan lima layar interaktif dengan angka historis dan contoh simulasi dari desain S0. [Rencana dan batas tahap](docs/PLAN.md)
+Dasbor tata kelola Universitas Gadjah Mada. Aplikasi Next.js menyediakan lima layar demo. Sejak S1b, data agregat masuk lewat konektor yang bisa ditukar (Dummy, CSV, REST tiruan) dan disimpan sebagai snapshot berjejak di SQLite. [Rencana dan batas tahap](docs/PLAN.md)
 
 ## Menjalankan aplikasi
 
@@ -14,14 +14,30 @@ node -v
 
 Pada checkout baru, gunakan Node sesuai `.nvmrc`, lalu jalankan `npm ci` dan `npm run pw:install` sekali. Chromium ditempatkan dalam proyek.
 
-| Keperluan                 | Perintah                   |
-| ------------------------- | -------------------------- |
-| Pengembangan di loopback  | `npm run dev`              |
-| Tipe, Biome dan tes unit  | `npm run check`            |
-| Build produksi            | `npm run build`            |
-| Tes browser setelah build | `npm run test:e2e`         |
-| Melihat hasil build       | `npm run start -- -p 3100` |
+| Keperluan                             | Perintah                    |
+| ------------------------------------- | --------------------------- |
+| Pengembangan di loopback              | `npm run dev`               |
+| Tipe, Biome dan tes unit              | `npm run check`             |
+| Build produksi                        | `npm run build`             |
+| Tes browser setelah build             | `npm run test:e2e`          |
+| Melihat hasil build                   | `npm run start -- -p 3100`  |
+| Isi ulang data dummy                  | `npm run db:seed`           |
+| Contoh berkas impor CSV               | `npm run data:contoh-impor` |
+| Tarik snapshot dari konektor terpilih | `npm run data:tarik`        |
+| Server REST tiruan lokal              | `npm run server:tiruan`     |
 
-Buka `/demo` untuk masuk ke ringkasan. Server pengembangan memakai port 3000 secara bawaan. Jika dipakai, pilih port kosong dengan `npm run dev -- -p 3101`. Tes browser mengelola server produksi sendiri dan membutuhkan port 3100 kosong.
+Jalankan `npm run db:seed` sekali sebelum membuka aplikasi. Buka `/demo` untuk masuk ke ringkasan, dan `/demo/sumber-data` untuk status konektor dan snapshot. Server pengembangan memakai port 3000 secara bawaan. Jika dipakai, pilih port kosong dengan `npm run dev -- -p 3101`. Tes browser mengelola server produksi sendiri dan membutuhkan port 3100 kosong.
 
 Konfigurasi opsional tersedia di [.env.example](.env.example). Demonstrasi S1a berjalan lokal, termasuk logo, ikon dan foto gedung. [Bukti visual](docs/shots/S1a/INDEX.md)
+
+## Data dan konektor
+
+Konektor dipilih per domain lewat `KONEKTOR_AKADEMIK` dan `KONEKTOR_KEUANGAN` (bawaan `dummy`). Untuk mencoba impor CSV:
+
+```powershell
+npm run data:contoh-impor
+$env:KONEKTOR_KEUANGAN = 'csv'
+npm run data:tarik
+```
+
+Folder impor wajib berisi `manifest.json` yang menyatakan satuan nominal (`rupiah`, `ribu`, `juta`, `miliar`) dan format angka (`id-ID` atau `polos`) per berkas. Baris rusak dilaporkan dengan nomor baris dan seluruh impor ditolak. Kolom data per orang (NIM, NIK, NIP, email, dan sejenisnya) ditolak. Isi yang sama dengan snapshot lama tidak membuat snapshot baru.
