@@ -18,6 +18,7 @@ Pimpinan dapat menilai celah UKT Rp0, pilihan sumber pendanaan dan konsekuensi p
 - Perencanaan UKT Rp0 menampilkan sebaran tarif per fakultas dengan balok 3D, matriks 2D, dan rincian sumber. [Metode dan verifikasi sebaran UKT](laporan/sebaran-ukt.md)
 - Proyeksi tahunan UKT Rp0 membandingkan mahasiswa dan penerimaan UKT S1 Reguler dengan kelompok lain termasuk seluruh IUP, lalu menguji lima opsi pendanaan pada jadwal yang sama. [Metode dan verifikasi proyeksi](laporan/pendanaan-ukt.md)
 - Tabel subsidi silang menampilkan status kecukupan UKT Rp0, alokasi surplus ke operasional, dan tiga opsi target impas saat operasi defisit. [Kelayakan dan opsi operasional](laporan/subsidi-silang-ukt.md)
+- Keuangan menyediakan AI Auditor untuk memeriksa laporan contoh dan menelusuri bukti temuan. [Cakupan dan verifikasi](laporan/ai-auditor.md)
 - S3 → S4. Hubungkan operasional dan ringkasan, lalu kurasi sedikitnya 15 sumber pendanaan dan cegah hitung ganda.
 - S5 → S6. Pasang AI simulasi dan penjaga angka, otorisasi, audit, CSP, dan konektor tiruan.
 - S7 → S8. Ukur aksesibilitas, waktu hitung, cetak serta alur rapat. Tambahkan modul P1 dan P2.

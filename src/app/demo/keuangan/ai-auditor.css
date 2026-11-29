@@ -1,0 +1,164 @@
+.auditor {
+  display: grid;
+  gap: 14px;
+  margin-block-end: 16px;
+  scroll-margin-top: 75px;
+}
+
+.auditor-kepala {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.auditor-ikon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: #e9f2f6;
+  color: #25516b;
+  flex: none;
+}
+
+.auditor-kepala h2,
+.auditor-kepala p {
+  margin: 0;
+}
+
+.auditor-kontrol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.auditor-kontrol label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.auditor-kontrol select {
+  border: 1px solid #c9d6df;
+  border-radius: 6px;
+  min-height: 35px;
+  padding: 5px 9px;
+  color: var(--ink);
+  background-color: white;
+}
+
+.auditor-kontrol .btn {
+  min-height: 35px;
+}
+
+.auditor-status:where(:empty) {
+  position: absolute;
+}
+
+.auditor-status {
+  font-weight: 650;
+  font-size: 13px;
+}
+
+.auditor-metrik,
+.auditor-pagu dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 162px), 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.auditor-metrik > div {
+  background: #f2f7fa;
+  border: 1px solid #dee8ed;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.auditor-metrik dt,
+.auditor-pagu dt {
+  font-size: 12px;
+}
+
+.auditor-metrik dd,
+.auditor-pagu dd {
+  margin: 3px 0 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.auditor-metrik dd {
+  font-size: clamp(15px, 2vw, 20px);
+}
+
+.auditor-temuan {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.auditor-temuan details {
+  border: 1px solid #dce5eb;
+  border-radius: 7px;
+}
+
+.auditor summary {
+  cursor: pointer;
+  color: #1b496a;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.auditor-temuan summary {
+  padding: 9px 11px;
+}
+
+.auditor-prioritas {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background-color: #fff4dc;
+  color: #725310;
+  font-size: 11px;
+}
+
+.auditor-prioritas[data-tinggi="true"] {
+  background-color: #fff0eb;
+  color: #8b3220;
+}
+
+.auditor-bukti {
+  padding: 0 12px 10px;
+}
+
+.auditor-bukti p {
+  margin: 5px 0;
+}
+
+.auditor-data {
+  border-top: 1px solid var(--line);
+  padding-block-start: 10px;
+}
+
+.auditor-pagu {
+  margin-block: 8px;
+  padding: 8px;
+  background: #f5f7fa;
+  border-radius: 7px;
+}
+
+.auditor-pagu h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.auditor-data td small {
+  display: block;
+  color: var(--muted);
+}
