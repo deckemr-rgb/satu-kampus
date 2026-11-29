@@ -82,7 +82,7 @@ test("menu operasional, filter snapshot, dan tautan UKT lama", async ({
 }) => {
   await page.goto("/demo/ringkasan");
   const nav = page.getByRole("navigation", { name: "Menu utama" });
-  await expect(nav.getByRole("link")).toHaveCount(8);
+  await expect(nav.getByRole("link")).toHaveCount(9);
   await expect(nav).not.toContainText(/simulator/i);
   await nav.getByRole("link", { name: "Keuangan", exact: true }).click();
   await expect(

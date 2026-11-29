@@ -1,5 +1,6 @@
 export const rute = {
   ringkasan: "/demo/ringkasan",
+  peta: "/demo/peta-kampus",
   keuangan: "/demo/keuangan",
   belanja: "/demo/operasional",
   akademik: "/demo/akademik",
@@ -11,6 +12,7 @@ export const rute = {
 
 export const modul = {
   ringkasan: { href: rute.ringkasan, nama: "Ringkasan", ikon: "squares-four" },
+  peta: { href: rute.peta, nama: "Peta Kampus 3D", ikon: "house" },
   keuangan: { href: rute.keuangan, nama: "Keuangan", ikon: "wallet" },
   belanja: {
     href: rute.belanja,
@@ -37,6 +39,7 @@ export const kelompokMenu = [
     nama: "Operasional kampus",
     menu: [
       modul.ringkasan,
+      modul.peta,
       modul.keuangan,
       modul.belanja,
       modul.akademik,

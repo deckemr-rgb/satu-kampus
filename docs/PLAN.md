@@ -12,6 +12,7 @@ Pimpinan dapat menilai celah UKT Rp0, pilihan sumber pendanaan dan konsekuensi p
 - ✓ S2a → S2b. Mesin hitung selesai dengan TDD dari kasus hitung tangan. Berikutnya layar penyusunan, penyimpanan, perbandingan, dan ekspor skenario.
 - Navigasi dikelompokkan menjadi operasional kampus, perencanaan kebijakan, dan pengelolaan data. Empat layar analisis membaca agregat dari snapshot lokal aktif. [Laporan perubahan navigasi dan modul](laporan/navigasi-operasional.md)
 - Tampilan utama Akademik menggunakan jumlah mahasiswa aktif dari Laporan Kinerja UGM 2025. [Sumber dan verifikasi data mahasiswa](laporan/mahasiswa-resmi.md)
+- Peta Kampus 3D menampilkan 21 lokasi interaktif dengan panel fakultas dan rektorat. [Cakupan, data, dan verifikasi peta](laporan/peta-kampus.md)
 - S3 → S4. Hubungkan operasional dan ringkasan, lalu kurasi sedikitnya 15 sumber pendanaan dan cegah hitung ganda.
 - S5 → S6. Pasang AI simulasi dan penjaga angka, otorisasi, audit, CSP, dan konektor tiruan.
 - S7 → S8. Ukur aksesibilitas, waktu hitung, cetak serta alur rapat. Tambahkan modul P1 dan P2.

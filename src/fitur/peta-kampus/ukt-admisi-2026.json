@@ -1,0 +1,175 @@
+{
+  "biologi": {
+    "Biologi": [0, 0, 3075000, 6150000, 9225000, 12300000]
+  },
+  "farmasi": {
+    "Farmasi": [0, 0, 4325000, 8650000, 12975000, 17300000]
+  },
+  "feb": {
+    "Akuntansi": [0, 0, 2300000, 4600000, 6900000, 9200000],
+    "Ilmu Ekonomi": [0, 0, 2300000, 4600000, 6900000, 9200000],
+    "Manajemen": [0, 0, 2300000, 4600000, 6900000, 9200000]
+  },
+  "fib": {
+    "Antropologi Budaya": [0, 0, 2053000, 4107000, 6160000, 7885000],
+    "Arkeologi": [0, 0, 2300000, 4600000, 6900000, 9200000],
+    "Bahasa dan Kebudayaan Jepang": [0, 0, 1900000, 3800000, 5700000, 7600000],
+    "Bahasa dan Kebudayaan Korea": [0, 0, 1900000, 3800000, 5700000, 7600000],
+    "Bahasa dan Sastra Indonesia": [0, 0, 1900000, 3800000, 5700000, 7600000],
+    "Bahasa dan Sastra Prancis": [0, 0, 1900000, 3800000, 5700000, 7600000],
+    "Bahasa, Sastra, dan Budaya Jawa": [
+      0, 0, 1900000, 3800000, 5700000, 7600000
+    ],
+    "Pariwisata": [0, 0, 1900000, 3800000, 5700000, 7600000],
+    "Sastra Arab": [0, 0, 1900000, 3800000, 5700000, 7600000],
+    "Sastra Inggris": [0, 0, 2200000, 4400000, 6600000, 8664000],
+    "Sejarah": [0, 0, 2053000, 4107000, 6160000, 7885000]
+  },
+  "filsafat": {
+    "Filsafat": [0, 0, 1889000, 3778000, 5667000, 7557000]
+  },
+  "fisipol": {
+    "Ilmu Hubungan Internasional": [0, 0, 2200000, 4400000, 6600000, 8800000],
+    "Ilmu Komunikasi": [0, 0, 2300000, 4600000, 6900000, 9200000],
+    "Manajemen dan Kebijakan Publik": [
+      0, 0, 2300000, 4600000, 6900000, 9200000
+    ],
+    "Pembangunan Sosial dan Kesejahteraan": [
+      0, 0, 2200000, 4400000, 6600000, 8800000
+    ],
+    "Politik dan Pemerintahan": [0, 0, 2053000, 4107000, 6160000, 8214000],
+    "Sosiologi": [0, 0, 1889000, 3778000, 5667000, 7557000]
+  },
+  "fkg": {
+    "Higiene Gigi": [0, 0, 3375000, 6750000, 10125000, 13500000],
+    "Kedokteran Gigi": [0, 0, 6175000, 12350000, 18525000, 24700000]
+  },
+  "fkh": {
+    "Kedokteran Hewan": [0, 0, 6175000, 12350000, 18525000, 24700000]
+  },
+  "fkkmk": {
+    "Gizi": [0, 0, 3075000, 6150000, 9225000, 12300000],
+    "Ilmu Keperawatan": [0, 0, 4325000, 8650000, 12975000, 17300000],
+    "Kedokteran": [0, 0, 6175000, 12350000, 18525000, 24700000]
+  },
+  "ftp": {
+    "Teknik Pertanian": [0, 0, 2750000, 5500000, 8250000, 11000000],
+    "Teknologi Industri Pertanian": [0, 0, 2750000, 5500000, 8250000, 11000000],
+    "Teknologi Pangan dan Hasil Pertanian": [
+      0, 0, 2750000, 5500000, 8250000, 11000000
+    ]
+  },
+  "geografi": {
+    "Geografi Lingkungan": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Kartografi dan Penginderaan Jauh": [
+      0, 0, 2500000, 5000000, 7500000, 10000000
+    ],
+    "Pembangunan Wilayah": [0, 0, 2256000, 4512000, 6768000, 9025000]
+  },
+  "hukum": {
+    "Hukum": [0, 0, 2300000, 4600000, 6900000, 9200000]
+  },
+  "kehutanan": {
+    "Kehutanan": [0, 0, 2750000, 5500000, 8250000, 11000000]
+  },
+  "mipa": {
+    "Elektronika dan Instrumentasi": [
+      0, 0, 2500000, 5000000, 7500000, 10000000
+    ],
+    "Fisika": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Geofisika": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Ilmu Aktuaria": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Ilmu Komputer": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Kimia": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Matematika": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Statistika": [0, 0, 2500000, 5000000, 7500000, 10000000]
+  },
+  "pertanian": {
+    "Agronomi": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Akuakultur": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Ekonomi Pertanian dan Agribisnis": [
+      0, 0, 2500000, 5000000, 7500000, 10000000
+    ],
+    "Ilmu Tanah": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Manajemen Sumberdaya Akuatik": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Mikrobiologi Pertanian": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Penyuluhan dan Komunikasi Pertanian": [
+      0, 0, 2500000, 5000000, 7500000, 10000000
+    ],
+    "Proteksi Tanaman": [0, 0, 2500000, 5000000, 7500000, 10000000],
+    "Teknologi Hasil Perikanan": [0, 0, 2500000, 5000000, 7500000, 10000000]
+  },
+  "peternakan": {
+    "Ilmu dan Industri Peternakan": [0, 0, 2750000, 5500000, 8250000, 11000000]
+  },
+  "psikologi": {
+    "Psikologi": [0, 0, 2750000, 5500000, 8250000, 11000000]
+  },
+  "sv": {
+    "Akuntansi Sektor Publik": [0, 0, 2850000, 5700000, 8550000, 11400000],
+    "Bahasa Inggris": [0, 0, 2850000, 5700000, 8550000, 11400000],
+    "Bahasa Jepang untuk Komunikasi Bisnis dan Profesional": [
+      0, 0, 2850000, 5700000, 8550000, 11400000
+    ],
+    "Bisnis Perjalanan Wisata": [0, 0, 2850000, 5700000, 8550000, 11400000],
+    "Manajemen Informasi Kesehatan": [
+      0, 0, 3325000, 6650000, 9975000, 13300000
+    ],
+    "Manajemen dan Penilaian Properti": [
+      0, 0, 2850000, 5700000, 8550000, 11400000
+    ],
+    "Pembangunan Ekonomi Kewilayahan": [
+      0, 0, 2850000, 5700000, 8550000, 11400000
+    ],
+    "Pengelolaan Arsip dan Rekaman Informasi": [
+      0, 0, 2850000, 5700000, 8550000, 11400000
+    ],
+    "Pengelolaan Hutan": [0, 0, 3325000, 6650000, 9975000, 13300000],
+    "Pengembangan Produk Agroindustri": [
+      0, 0, 3325000, 6650000, 9975000, 13300000
+    ],
+    "Perbankan": [0, 0, 2850000, 5700000, 8550000, 11400000],
+    "Sistem Informasi Geografis": [0, 0, 3325000, 6650000, 9975000, 13300000],
+    "Teknik Pengelolaan dan Pemeliharaan Infrastruktur Sipil": [
+      0, 0, 3325000, 6650000, 9975000, 13300000
+    ],
+    "Teknik Pengelolaan dan Perawatan Alat Berat": [
+      0, 0, 3325000, 6650000, 9975000, 13300000
+    ],
+    "Teknologi Rekayasa Elektro": [0, 0, 3325000, 6650000, 9975000, 13300000],
+    "Teknologi Rekayasa Instrumentasi dan Kontrol": [
+      0, 0, 3325000, 6650000, 9975000, 13300000
+    ],
+    "Teknologi Rekayasa Internet": [0, 0, 3325000, 6650000, 9975000, 13300000],
+    "Teknologi Rekayasa Mesin": [0, 0, 3325000, 6650000, 9975000, 13300000],
+    "Teknologi Rekayasa Pelaksanaan Bangunan Sipil": [
+      0, 0, 3325000, 6650000, 9975000, 13300000
+    ],
+    "Teknologi Rekayasa Perangkat Lunak": [
+      0, 0, 3325000, 6650000, 9975000, 13300000
+    ],
+    "Teknologi Survei dan Pemetaan Dasar": [
+      0, 0, 3325000, 6650000, 9975000, 13300000
+    ],
+    "Teknologi Veteriner": [0, 0, 3325000, 6650000, 9975000, 13300000]
+  },
+  "teknik": {
+    "Arsitektur": [0, 0, 3075000, 6150000, 9225000, 12300000],
+    "Perencanaan Wilayah dan Kota": [0, 0, 3075000, 6150000, 9225000, 12300000],
+    "Teknik Biomedis": [0, 0, 3075000, 6150000, 9225000, 12300000],
+    "Teknik Elektro": [0, 0, 3075000, 6150000, 9225000, 12300000],
+    "Teknik Fisika": [0, 0, 2750000, 5500000, 8250000, 11000000],
+    "Teknik Geodesi": [0, 0, 2750000, 5500000, 8250000, 11000000],
+    "Teknik Geologi": [0, 0, 3075000, 6150000, 9225000, 12300000],
+    "Teknik Industri": [0, 0, 3075000, 6150000, 9225000, 12300000],
+    "Teknik Infrastruktur Lingkungan": [
+      0, 0, 3075000, 6150000, 9225000, 12300000
+    ],
+    "Teknik Kimia": [0, 0, 3375000, 6750000, 10125000, 13500000],
+    "Teknik Mesin": [0, 0, 3375000, 6750000, 10125000, 13500000],
+    "Teknik Nuklir": [0, 0, 3075000, 6150000, 9225000, 12300000],
+    "Teknik Sipil": [0, 0, 3075000, 6150000, 9225000, 12300000],
+    "Teknik Sumber Daya Air": [0, 0, 3075000, 6150000, 9225000, 12300000],
+    "Teknologi Informasi": [0, 0, 3075000, 6150000, 9225000, 12300000]
+  }
+}
