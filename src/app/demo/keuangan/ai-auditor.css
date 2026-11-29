@@ -162,3 +162,26 @@
   display: block;
   color: var(--muted);
 }
+
+.auditor-pdf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.auditor-kode {
+  display: inline-block;
+  margin-inline: 5px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #604712;
+}
+
+.auditor-data [data-sorot="true"] {
+  background: #fff3cf;
+}
+
+.auditor-data tr[data-sorot="true"] > :first-child {
+  background: #fff3cf;
+  box-shadow: inset 3px 0 #b27814;
+}

@@ -1,4 +1,4 @@
-﻿import { rupiah } from "@/lib/format";
+import { rupiah } from "@/lib/format";
 
 export type Pos = "barang" | "perjalanan" | "layanan";
 export const namaPos: Record<Pos, string> = {
@@ -71,7 +71,7 @@ export function periksaLaporan(laporan: LaporanAudit) {
       judul: "Indikasi transaksi ganda",
       bukti: `Nomor ${pertama.dokumen} dan nominal ${rupiah(pertama.nilai)} muncul pada ${kelompok.length} baris.`,
       tindakLanjut:
-        "Cocokkan dengan faktur dan mutasi pembayaran untuk memastikan jumlah pencatatan dan pembayaran.",
+        "Cocokkan faktur dan mutasi bank. Balikkan entri tambahan jika hanya tercatat ganda. Jika pembayaran juga ganda, telusuri pengembalian sesuai bukti.",
       baris: kelompok.map(({ id }) => id),
     });
   }
@@ -116,8 +116,7 @@ export function periksaLaporan(laporan: LaporanAudit) {
       prioritas: "Tinggi",
       judul: "Total laporan berbeda dari buku transaksi",
       bukti: `Total laporan ${rupiah(laporan.totalDilaporkan)} dan jumlah transaksi ${rupiah(totalBuku)}.`,
-      tindakLanjut:
-        "Rekonsiliasi seluruh transaksi dengan rekap laporan dan telusuri baris yang belum masuk.",
+      tindakLanjut: `Berdasarkan buku saat ini, total rekap menjadi ${rupiah(totalBuku)}. Hitung ulang jika jurnal dikoreksi.`,
       baris: [],
       selisih: Math.abs(totalBuku - laporan.totalDilaporkan),
     });
@@ -125,9 +124,14 @@ export function periksaLaporan(laporan: LaporanAudit) {
 
   return {
     totalBuku,
-    temuan: temuan.sort(
-      (a, b) =>
-        Number(b.prioritas === "Tinggi") - Number(a.prioritas === "Tinggi"),
-    ),
+    temuan: temuan
+      .sort(
+        (a, b) =>
+          Number(b.prioritas === "Tinggi") - Number(a.prioritas === "Tinggi"),
+      )
+      .map((item, i) => ({
+        ...item,
+        kode: `A${String(i + 1).padStart(2, "0")}`,
+      })),
   };
 }

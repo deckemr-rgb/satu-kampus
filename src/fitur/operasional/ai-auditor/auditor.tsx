@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { FileSearch, ShieldCheck } from "lucide-react";
+import { FileSearch, FileText, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { rupiah } from "@/lib/format";
 import { laporanContoh } from "./contoh";
@@ -12,6 +12,8 @@ export function AiAuditor() {
   const laporan =
     laporanContoh.find(({ id }) => id === pilihan) ?? laporanContoh[0];
   const hasil = diperiksa ? periksaLaporan(laporan) : null;
+  const pdf = `/demo/keuangan/pdf?laporan=${laporan.id}`;
+  const temuanTotal = hasil?.temuan.find(({ id }) => id === "rekonsiliasi");
   const prioritasTinggi =
     hasil?.temuan.filter(({ prioritas }) => prioritas === "Tinggi").length ?? 0;
 
@@ -59,6 +61,23 @@ export function AiAuditor() {
         </button>
       </form>
 
+      <div className="auditor-pdf">
+        <a className="btn" href={pdf} target="_blank" rel="noreferrer">
+          <FileText size={16} aria-hidden="true" /> Buka PDF laporan dummy
+        </a>
+        {hasil && (
+          <a
+            className="btn"
+            href={`${pdf}&versi=koreksi`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FileText size={16} aria-hidden="true" /> Buka PDF koreksi dan
+            sorotan
+          </a>
+        )}
+      </div>
+
       <div role="status" className="auditor-status">
         {hasil &&
           (hasil.temuan.length
@@ -87,6 +106,7 @@ export function AiAuditor() {
                 <li key={temuan.id}>
                   <details>
                     <summary>
+                      <span className="auditor-kode">{temuan.kode}</span>
                       <span>{temuan.judul}</span>
                       <span
                         className="auditor-prioritas"
@@ -109,7 +129,8 @@ export function AiAuditor() {
                         </strong>
                       </p>
                       <p>
-                        <strong>Tindak lanjut</strong> · {temuan.tindakLanjut}
+                        <strong>Koreksi yang disarankan</strong> ·{" "}
+                        {temuan.tindakLanjut}
                       </p>
                     </div>
                   </details>
@@ -122,9 +143,12 @@ export function AiAuditor() {
 
       <details className="auditor-data" key={laporan.id}>
         <summary>Lihat data laporan contoh · {laporan.periode}</summary>
-        <p>
+        <p data-sorot={Boolean(temuanTotal)}>
           Total yang tercantum di laporan{" "}
           <strong>{rupiah(laporan.totalDilaporkan)}</strong>
+          {temuanTotal && (
+            <span className="auditor-kode">{temuanTotal.kode}</span>
+          )}
         </p>
         <div className="auditor-pagu">
           <h3>Pagu per pos</h3>
@@ -153,21 +177,32 @@ export function AiAuditor() {
                 <th scope="col">Dokumen</th>
                 <th scope="col">Bukti</th>
                 <th scope="col">Nominal</th>
+                {hasil && <th scope="col">Catatan</th>}
               </tr>
             </thead>
             <tbody>
-              {laporan.transaksi.map((baris) => (
-                <tr key={baris.id}>
-                  <th scope="row">{baris.id}</th>
-                  <td>
-                    <strong>{baris.uraian}</strong>
-                    <small>{namaPos[baris.pos]}</small>
-                  </td>
-                  <td>{baris.dokumen || "—"}</td>
-                  <td>{baris.adaBukti ? "Terlampir" : "Belum ada"}</td>
-                  <td>{rupiah(baris.nilai)}</td>
-                </tr>
-              ))}
+              {laporan.transaksi.map((baris) => {
+                const catatan = hasil?.temuan.filter((item) =>
+                  item.baris.includes(baris.id),
+                );
+                return (
+                  <tr key={baris.id} data-sorot={Boolean(catatan?.length)}>
+                    <th scope="row">{baris.id}</th>
+                    <td>
+                      <strong>{baris.uraian}</strong>
+                      <small>{namaPos[baris.pos]}</small>
+                    </td>
+                    <td>{baris.dokumen || "—"}</td>
+                    <td>{baris.adaBukti ? "Terlampir" : "Belum ada"}</td>
+                    <td>{rupiah(baris.nilai)}</td>
+                    {hasil && (
+                      <td>
+                        {catatan?.map(({ kode }) => kode).join(", ") || "—"}
+                      </td>
+                    )}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
