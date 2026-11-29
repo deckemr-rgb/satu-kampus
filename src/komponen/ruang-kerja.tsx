@@ -11,7 +11,7 @@ import {
 } from "react";
 import { brand } from "@/config/brand";
 import { paket, type TahunBuku, tahunData } from "@/fitur/contoh-s0";
-import { daftarMenu } from "@/lib/menu";
+import { kelompokMenu, modul, rute } from "@/lib/menu";
 import { PenyediaDetail, useDetail } from "./detail";
 import { Ikon } from "./ikon";
 
@@ -48,23 +48,10 @@ function Shell({ children }: { children: ReactNode }) {
     detail = useDetail();
   const [terbuka, setTerbuka] = useState(false);
   const menuRef = useRef<HTMLButtonElement>(null);
-  const modul = daftarMenu.find((m) => path === `/demo/${m.slug}`);
+  const aktif = Object.values(modul).find((m) => path === m.href);
   function tutupMenu() {
     setTerbuka(false);
     menuRef.current?.focus();
-  }
-  function menuItem(m: (typeof daftarMenu)[number]) {
-    return (
-      <Link
-        key={m.slug}
-        aria-current={modul === m ? "page" : undefined}
-        href={`/demo/${m.slug}`}
-        onClick={() => setTerbuka(false)}
-      >
-        <Ikon nama={m.ikon} />
-        {m.nama}
-      </Link>
-    );
   }
   return (
     <Konteks.Provider value={pilihan}>
@@ -80,7 +67,7 @@ function Shell({ children }: { children: ReactNode }) {
           }}
         >
           <Link
-            href="/demo/ringkasan"
+            href={rute.ringkasan}
             className="brand"
             onClick={() => setTerbuka(false)}
           >
@@ -97,10 +84,22 @@ function Shell({ children }: { children: ReactNode }) {
             </span>
           </Link>
           <nav aria-label="Menu utama">
-            <small>RUANG PIMPINAN</small>
-            {daftarMenu.slice(0, 3).map(menuItem)}
-            <small>DATA &amp; ANALISIS</small>
-            {daftarMenu.slice(3).map(menuItem)}
+            {kelompokMenu.map(({ nama, menu }) => (
+              <div className="navgroup" key={nama}>
+                <small>{nama}</small>
+                {menu.map((m) => (
+                  <Link
+                    key={m.href}
+                    aria-current={aktif === m ? "page" : undefined}
+                    href={m.href}
+                    onClick={() => setTerbuka(false)}
+                  >
+                    <Ikon nama={m.ikon} />
+                    {m.nama}
+                  </Link>
+                ))}
+              </div>
+            ))}
           </nav>
           <div className="sidefoot">
             <button
@@ -110,9 +109,9 @@ function Shell({ children }: { children: ReactNode }) {
                   judul: "Panduan dasbor",
                   isi: (
                     <p>
-                      Pilih tahun buku, lalu buka angka untuk memeriksa rumus
-                      dan sumbernya. Di simulator, pilih paket dan uji perubahan
-                      efisiensi untuk melihat hasil kedua mode peluncuran.
+                      Gunakan filter periode dan unit pada modul operasional.
+                      Pilih angka untuk memeriksa rumus dan sumbernya. Buka
+                      Perencanaan UKT Rp0 untuk membandingkan dampak kebijakan.
                     </p>
                   ),
                 })
@@ -172,7 +171,7 @@ function Shell({ children }: { children: ReactNode }) {
               <Ikon nama="house" />
               <span>Ruang kerja</span>
               <Ikon nama="caret-right" />
-              <strong>{modul?.nama}</strong>
+              <strong>{aktif?.nama}</strong>
             </div>
             <span className="prototype">
               <b />

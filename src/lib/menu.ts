@@ -1,7 +1,48 @@
-export const daftarMenu = [
-  { slug: "ringkasan", nama: "Ringkasan", ikon: "squares-four" },
-  { slug: "simulator", nama: "Simulator UKT Rp0", ikon: "sliders-horizontal" },
-  { slug: "paket", nama: "Paket kebijakan", ikon: "stack" },
-  { slug: "operasional", nama: "Operasional", ikon: "chart-bar" },
-  { slug: "sumber-data", nama: "Sumber data", ikon: "database" },
+export const rute = {
+  ringkasan: "/demo/ringkasan",
+  keuangan: "/demo/keuangan",
+  belanja: "/demo/operasional",
+  akademik: "/demo/akademik",
+  riset: "/demo/riset-kemitraan",
+  ukt: "/demo/perencanaan-ukt",
+  paket: "/demo/paket",
+  sumber: "/demo/sumber-data",
+} as const;
+
+export const modul = {
+  ringkasan: { href: rute.ringkasan, nama: "Ringkasan", ikon: "squares-four" },
+  keuangan: { href: rute.keuangan, nama: "Keuangan", ikon: "wallet" },
+  belanja: {
+    href: rute.belanja,
+    nama: "Anggaran & Belanja",
+    ikon: "chart-bar",
+  },
+  akademik: {
+    href: rute.akademik,
+    nama: "Akademik & Kemahasiswaan",
+    ikon: "graduation-cap",
+  },
+  riset: { href: rute.riset, nama: "Riset & Kemitraan", ikon: "circles-three" },
+  ukt: {
+    href: rute.ukt,
+    nama: "Perencanaan UKT Rp0",
+    ikon: "sliders-horizontal",
+  },
+  paket: { href: rute.paket, nama: "Paket kebijakan", ikon: "stack" },
+  sumber: { href: rute.sumber, nama: "Sumber data", ikon: "database" },
+} as const;
+
+export const kelompokMenu = [
+  {
+    nama: "Operasional kampus",
+    menu: [
+      modul.ringkasan,
+      modul.keuangan,
+      modul.belanja,
+      modul.akademik,
+      modul.riset,
+    ],
+  },
+  { nama: "Perencanaan kebijakan", menu: [modul.ukt, modul.paket] },
+  { nama: "Pengelolaan data", menu: [modul.sumber] },
 ] as const;

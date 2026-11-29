@@ -6,6 +6,7 @@ import { useDetail } from "@/komponen/detail";
 import { Ikon } from "@/komponen/ikon";
 import { Kepala, useRuang } from "@/komponen/ruang-kerja";
 import { miliar, persen, rupiah } from "@/lib/format";
+import { modul, rute } from "@/lib/menu";
 import {
   type BasisContoh,
   bebanNama,
@@ -321,11 +322,11 @@ export function Ringkasan() {
     <>
       <Kepala
         judul="Ringkasan pimpinan"
-        teks="Posisi keuangan universitas dan opsi kebijakan UKT."
+        teks="Posisi keuangan, belanja operasional, dan perencanaan kebijakan universitas."
       >
-        <Link href="/demo/simulator" className="btn primary">
-          <Ikon nama="sliders-horizontal" />
-          Buka simulator
+        <Link href={rute.keuangan} className="btn primary">
+          <Ikon nama="wallet" />
+          Buka analisis keuangan
         </Link>
       </Kepala>
       <Indikator />
@@ -340,7 +341,7 @@ export function Ringkasan() {
               <h2>Paket kebijakan</h2>
               <p>Alternatif pendanaan menuju UKT Rp0</p>
             </div>
-            <Link className="plain" href="/demo/paket">
+            <Link className="plain" href={rute.paket}>
               Bandingkan <Ikon nama="arrow-right" />
             </Link>
           </div>
@@ -349,7 +350,7 @@ export function Ringkasan() {
               <Link
                 className="listrow"
                 key={p.nama}
-                href="/demo/simulator"
+                href={rute.ukt}
                 onClick={() => pilihPaket(i)}
               >
                 <span className="left">
@@ -394,14 +395,14 @@ export function Ringkasan() {
               </div>
             ))}
           </div>
-          <Link className="plain" href="/demo/operasional">
+          <Link className="plain" href={rute.belanja}>
             Rincian belanja <Ikon nama="arrow-right" />
           </Link>
         </section>
         <section className="feature">
-          <h2>Simulator UKT Rp0</h2>
+          <h2>{modul.ukt.nama}</h2>
           <p>Uji dampak kebijakan pada keuangan kampus.</p>
-          <Link className="btn" href="/demo/simulator">
+          <Link className="btn" href={rute.ukt}>
             Susun skenario <Ikon nama="arrow-right" />
           </Link>
         </section>

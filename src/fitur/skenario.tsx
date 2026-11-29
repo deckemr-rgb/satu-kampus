@@ -8,6 +8,7 @@ import { useDetail } from "@/komponen/detail";
 import { Ikon } from "@/komponen/ikon";
 import { Kepala, useRuang } from "@/komponen/ruang-kerja";
 import { miliar, persen, rupiah } from "@/lib/format";
+import { modul, rute } from "@/lib/menu";
 import { bebanNama, celah, laporan, paket, proyeksi } from "./contoh-s0";
 
 function Asumsi() {
@@ -19,7 +20,7 @@ function Asumsi() {
       className="plain"
       onClick={() =>
         buka({
-          judul: "Asumsi simulasi",
+          judul: "Asumsi perencanaan",
           isi: (
             <>
               <Lencana label="Asumsi" />
@@ -43,7 +44,7 @@ function Asumsi() {
     </button>
   );
 }
-export function Simulator() {
+export function PerencanaanUKT() {
   const { tahun, data, hemat, setHemat, indeks, pilihPaket, tekan, setTekan } =
       useRuang(),
     p = paket[indeks];
@@ -52,10 +53,10 @@ export function Simulator() {
   return (
     <>
       <Kepala
-        judul="Simulator UKT Rp0"
+        judul={modul.ukt.nama}
         teks="Bandingkan dampak pembebasan UKT bagi mahasiswa S1 reguler."
       >
-        <Link href="/demo/paket" className="btn primary">
+        <Link href={rute.paket} className="btn primary">
           <Ikon nama="scales" />
           Bandingkan paket
         </Link>
@@ -244,11 +245,7 @@ export function Banding() {
                 </div>
               );
             })}
-            <Link
-              className="btn"
-              href="/demo/simulator"
-              onClick={() => pilihPaket(i)}
-            >
+            <Link className="btn" href={rute.ukt} onClick={() => pilihPaket(i)}>
               Uji paket <Ikon nama="arrow-right" />
             </Link>
           </section>
@@ -258,43 +255,33 @@ export function Banding() {
     </>
   );
 }
-export function Operasional() {
-  const { data: d, tahun, hemat, setHemat } = useRuang(),
-    router = useRouter(),
-    [masukan, setMasukan] = useState(String(hemat));
+export function ReferensiBelanja() {
+  const { data: d, tahun } = useRuang();
   return (
-    <>
-      <Kepala
-        judul="Operasional"
-        teks="Beban universitas menurut kategori pengeluaran."
-      />
-      <section className="panel">
-        <div className="rowhead">
-          <h2>Realisasi belanja</h2>
-          <Lencana label="Resmi" />
-        </div>
+    <details className="panel space">
+      <summary>Referensi belanja konsolidasian resmi</summary>
+      <div className="space">
+        <KepalaBelanja />
         <div className="tablewrap">
           <table>
             <thead>
               <tr>
-                <th>Kategori</th>
-                <th>Beban tahunan</th>
-                <th>Porsi</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Beban tahunan</th>
+                <th scope="col">Porsi</th>
               </tr>
             </thead>
             <tbody>
               {bebanNama.map((n, i) => (
                 <tr key={n}>
-                  <td>{n}</td>
+                  <th scope="row">{n}</th>
                   <td>
                     <Angka
                       judul={n}
                       angka={jejakContoh(
                         d.belanja[i],
                         "Resmi",
-                        "Realisasi konsolidasian untuk kategori " +
-                          n +
-                          ". Halaman PDF 12.",
+                        `Realisasi konsolidasian kategori ${n}. Halaman PDF 12.`,
                         tahun,
                       )}
                       tampilan={rupiah(d.belanja[i])}
@@ -307,41 +294,68 @@ export function Operasional() {
             </tbody>
           </table>
         </div>
-        <p>
+        <p className="hint">
           Porsi = beban kategori ÷ total beban {miliar(d.beban)}.{" "}
           <a href={laporan} target="_blank" rel="noreferrer">
             Laporan keuangan · halaman PDF 12
           </a>
         </p>
-      </section>
-      <section className="panel space">
-        <h2>Uji efisiensi barang dan jasa</h2>
-        <form
-          className="controls"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setHemat(Number(masukan));
-            router.push("/demo/simulator");
-          }}
+      </div>
+    </details>
+  );
+}
+
+function KepalaBelanja() {
+  const { tahun, setTahun } = useRuang();
+  return (
+    <div className="rowhead controls">
+      <label>
+        Tahun laporan resmi
+        <select
+          value={tahun}
+          onChange={(e) => setTahun(e.target.value === "2023" ? 2023 : 2024)}
         >
-          <label>
-            Asumsi penghematan
-            <input
-              type="number"
-              min="0"
-              max="15"
-              step="1"
-              required
-              value={masukan}
-              onChange={(e) => setMasukan(e.target.value)}
-            />
-            %
-          </label>
-          <Button type="submit" className="btn primary">
-            Terapkan ke simulator
-          </Button>
-        </form>
-      </section>
-    </>
+          <option value={2024}>2024</option>
+          <option value={2023}>2023</option>
+        </select>
+      </label>
+      <Lencana label="Resmi" />
+    </div>
+  );
+}
+
+export function EfisiensiBelanja() {
+  const { hemat, setHemat } = useRuang(),
+    router = useRouter(),
+    [masukan, setMasukan] = useState(String(hemat));
+  return (
+    <section className="panel space">
+      <h2>Uji efisiensi barang dan jasa</h2>
+      <form
+        className="controls"
+        onSubmit={(e) => {
+          e.preventDefault();
+          setHemat(Number(masukan));
+          router.push(rute.ukt);
+        }}
+      >
+        <label>
+          Asumsi penghematan
+          <input
+            type="number"
+            min="0"
+            max="15"
+            step="1"
+            required
+            value={masukan}
+            onChange={(e) => setMasukan(e.target.value)}
+          />
+          %
+        </label>
+        <Button type="submit" className="btn primary">
+          Terapkan ke perencanaan UKT
+        </Button>
+      </form>
+    </section>
   );
 }

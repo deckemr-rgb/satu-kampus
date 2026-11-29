@@ -236,16 +236,20 @@ export function snapshotAktif(db: Db, domain: Domain) {
 
 const kelompok = (k: number) => (k === 0 ? null : (k as 1));
 
+export function muatUnit(db: Db, snapshotId: string): IsiAkademik["unit"] {
+  return db
+    .select()
+    .from(s.unit)
+    .where(eq(s.unit.snapshotId, snapshotId))
+    .all()
+    .map(({ snapshotId: _, induk, ...u }) =>
+      induk == null ? u : { ...u, induk },
+    );
+}
+
 export function muatAkademik(db: Db, snapshotId: string): IsiAkademik {
   return urutkanAkademik({
-    unit: db
-      .select()
-      .from(s.unit)
-      .where(eq(s.unit.snapshotId, snapshotId))
-      .all()
-      .map(({ snapshotId: _, induk, ...u }) =>
-        induk == null ? u : { ...u, induk },
-      ),
+    unit: muatUnit(db, snapshotId),
     prodi: db
       .select()
       .from(s.prodi)

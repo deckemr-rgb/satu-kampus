@@ -1,6 +1,6 @@
 # Satu Kampus
 
-Dasbor tata kelola Universitas Gadjah Mada. Aplikasi Next.js menyediakan lima layar demo. Sejak S1b, data agregat masuk lewat konektor yang bisa ditukar (Dummy, CSV, REST tiruan) dan disimpan sebagai snapshot berjejak di SQLite. [Rencana dan batas tahap](docs/PLAN.md)
+Dasbor tata kelola Universitas Gadjah Mada. Ruang kerja mencakup ringkasan, analisis keuangan, anggaran dan belanja, akademik dan kemahasiswaan, riset dan kemitraan, perencanaan UKT Rp0, paket kebijakan, serta sumber data. Data agregat masuk lewat konektor yang bisa ditukar (Dummy, CSV, REST tiruan) dan disimpan sebagai snapshot berjejak di SQLite. [Rencana dan batas tahap](docs/PLAN.md)
 
 ## Menjalankan aplikasi
 

@@ -43,6 +43,7 @@ export function Angka({
   judul,
   angka,
   tampilan,
+  tampilanDetail,
   children,
   className = "",
   labelTerpisah = false,
@@ -50,6 +51,7 @@ export function Angka({
   judul: string;
   angka: JejakAngka;
   tampilan?: string;
+  tampilanDetail?: string;
   children?: ReactNode;
   className?: string;
   labelTerpisah?: boolean;
@@ -74,7 +76,7 @@ export function Angka({
           isi: (
             <>
               <Lencana label={angka.label} />
-              <div className="big">{rupiah(angka.nilai)}</div>
+              <div className="big">{tampilanDetail ?? rupiah(angka.nilai)}</div>
               <h3>Cara angka ini dihitung</h3>
               <p>{angka.rumus}</p>
               <p>

@@ -101,13 +101,14 @@ nav {
   flex: 1;
   overflow-y: auto;
 }
-nav > small {
+.navgroup > small {
   display: block;
-  margin: 31px 13px 10px;
+  margin: 16px 13px 5px;
   color: #afc3d1;
   font-size: 9px;
   letter-spacing: 1.65px;
   font-weight: 650;
+  text-transform: uppercase;
 }
 nav a,
 .sidefoot > button {
@@ -125,6 +126,15 @@ nav a,
 nav a:hover,
 .sidefoot button:hover {
   background: #ffffff10;
+}
+#sidebar nav {
+  padding-block: 6px 12px;
+}
+#sidebar nav a {
+  gap: 9px;
+  padding-block: 8px;
+  min-height: 38px;
+  margin-block: 2px;
 }
 nav a[aria-current] {
   background: #294b64;
@@ -740,6 +750,77 @@ dialog .close {
 .tablewrap {
   overflow: auto;
 }
+.filter-data .rowhead {
+  margin-bottom: 12px;
+}
+.form-filter-data {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.form-filter-data label {
+  display: grid;
+  gap: 4px;
+  min-width: 120px;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.form-filter-data select {
+  background: #fff;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  min-height: 37px;
+  border: 1px solid #c2cdd5;
+  border-radius: 6px;
+  padding: 6px 9px;
+}
+.ringkasan-data {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
+  gap: 10px;
+  margin-block: 15px;
+}
+.metrik-data {
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7f9fa;
+  padding: 14px;
+  text-align: left;
+}
+.metrik-data span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.metrik-data strong {
+  font-size: clamp(16px, 2vw, 24px);
+  font-variant-numeric: tabular-nums;
+}
+.tabel-data th[scope="row"] {
+  background: #fff;
+  min-width: 150px;
+  max-width: 300px;
+  white-space: normal;
+}
+.angka-tabel {
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-color: #8da3b2;
+  text-underline-offset: 3px;
+}
+button.metrik-data:hover,
+.angka-tabel:hover {
+  background: #edf2f6;
+}
+.panel > summary {
+  cursor: pointer;
+  font-weight: 650;
+}
 table {
   font-size: 12px;
   border-collapse: collapse;
@@ -972,6 +1053,22 @@ th {
   .controls {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .form-filter-data {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-filter-data label {
+    min-width: 0;
+  }
+  .form-filter-data .btn {
+    justify-self: start;
+  }
+  .ringkasan-data {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrik-data {
+    padding: 10px;
   }
   footer {
     padding-left: 15px;

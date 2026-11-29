@@ -49,15 +49,20 @@ test("ringkasan, asal angka dan aksesibilitas", async ({ page, baseURL }) => {
   expect(errors).toEqual([]);
   expect(luar).toEqual([]);
 });
-test("navigasi seluler dan kesinambungan pilihan simulasi", async ({
+test("navigasi seluler dan alur efisiensi ke perencanaan UKT", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/demo/ringkasan");
   await page.getByRole("button", { name: "Buka navigasi" }).click();
-  await page.getByRole("link", { name: "Operasional", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Anggaran & Belanja", exact: true })
+    .click();
   await page.getByLabel(/Asumsi penghematan/).fill("7");
-  await page.getByRole("button", { name: "Terapkan ke simulator" }).click();
+  await page
+    .getByRole("button", { name: "Terapkan ke perencanaan UKT" })
+    .click();
+  await expect(page).toHaveURL(/\/demo\/perencanaan-ukt$/);
   await expect(page.getByRole("slider")).toHaveValue("7");
   const baris = page.locator("tbody tr").first().locator("td").nth(2);
   const awal = (await baris.textContent()) ?? "";
@@ -70,4 +75,62 @@ test("navigasi seluler dan kesinambungan pilihan simulasi", async ({
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+
+test("menu operasional, filter snapshot, dan tautan UKT lama", async ({
+  page,
+}) => {
+  await page.goto("/demo/ringkasan");
+  const nav = page.getByRole("navigation", { name: "Menu utama" });
+  await expect(nav.getByRole("link")).toHaveCount(8);
+  await expect(nav).not.toContainText(/simulator/i);
+  await nav.getByRole("link", { name: "Keuangan", exact: true }).click();
+  await expect(
+    nav.getByRole("link", { name: "Keuangan", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await page.getByRole("combobox", { name: "Tahun buku" }).selectOption("2024");
+  await page
+    .getByRole("combobox", { name: "Kelompokkan menurut" })
+    .selectOption("kategori");
+  await page.getByRole("button", { name: "Terapkan filter" }).click();
+  await expect(page).toHaveURL(/tahun=2024/);
+  await page
+    .getByRole("row", { name: /^Kontrak dan kerja sama/ })
+    .getByRole("button", { name: /^Pendapatan/ })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await expect(
+    dialog.getByText("Rp905.823.894.461", { exact: true }),
+  ).toBeVisible();
+  await expect(dialog.getByText(/^keuangan-/)).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  await nav.getByRole("link", { name: "Anggaran & Belanja" }).click();
+  await expect(
+    page.getByRole("columnheader", { name: "Serapan" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("row", { name: /^Barang dan jasa/ }),
+  ).toBeVisible();
+  await nav.getByRole("link", { name: "Akademik & Kemahasiswaan" }).click();
+  await page.getByRole("combobox", { name: "Jenjang" }).selectOption("S1");
+  await page
+    .getByRole("combobox", { name: "Jalur masuk" })
+    .selectOption("SNBP");
+  await page.getByRole("button", { name: "Terapkan filter" }).click();
+  await expect(
+    page.getByText(/TA 2025\/2026 · Semua unit · S1 · SNBP/),
+  ).toBeVisible();
+  await expect(page.getByRole("rowheader").first()).toContainText(" · S1 · ");
+  await nav.getByRole("link", { name: "Riset & Kemitraan" }).click();
+  await expect(
+    page.getByRole("columnheader", { name: "Kontrak dan kerja sama" }),
+  ).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: "Hibah" })).toBeVisible();
+
+  await page.goto("/demo/simulator");
+  await expect(page).toHaveURL(/\/demo\/perencanaan-ukt$/);
+  await expect(
+    page.getByRole("heading", { name: "Perencanaan UKT Rp0" }),
+  ).toBeVisible();
 });

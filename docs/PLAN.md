@@ -4,12 +4,13 @@
 
 Pimpinan dapat menilai celah UKT Rp0, pilihan sumber pendanaan dan konsekuensi per tahun dalam satu rapat. Bukti penerimaan akhir adalah alur demo kurang dari 15 menit, jejak hitung sampai input, serta gerbang mutu pada §14 [prompt](PROMPT.md).
 
-## Progres · 28 November 2026
+## Progres · 29 November 2026
 
 - S0. Desain dibaca, sumber dicocokkan, lingkungan diperiksa. [Spesifikasi](SPEC.md), [arsitektur](ARCHITECTURE.md), [draf instruksi proyek](AGENTS.draft.md) dan [laporan](laporan/S0.md) tersedia.
 - Atas permintaan visual pada percakapan ini, [pratinjau lokal](pratinjau/index.html) dapat dipakai untuk meninjau tata letak dan interaksi. Implementasi aplikasi Next.js dimulai di S1a.
 - ✓ S1a → ✓ S1b. Kerangka, data, konektor, snapshot, seed dan kalibrasi selesai. Tarif Profesi masih Estimasi (keputusan pemilik ditunggu).
 - ✓ S2a → S2b. Mesin hitung selesai dengan TDD dari kasus hitung tangan. Berikutnya layar penyusunan, penyimpanan, perbandingan, dan ekspor skenario.
+- Navigasi dikelompokkan menjadi operasional kampus, perencanaan kebijakan, dan pengelolaan data. Empat layar analisis membaca agregat dari snapshot lokal aktif. [Laporan perubahan navigasi dan modul](laporan/navigasi-operasional.md)
 - S3 → S4. Hubungkan operasional dan ringkasan, lalu kurasi sedikitnya 15 sumber pendanaan dan cegah hitung ganda.
 - S5 → S6. Pasang AI simulasi dan penjaga angka, otorisasi, audit, CSP, dan konektor tiruan.
 - S7 → S8. Ukur aksesibilitas, waktu hitung, cetak serta alur rapat. Tambahkan modul P1 dan P2.
