@@ -24,7 +24,7 @@ import { PetaTigaDimensi } from "./peta-kampus/peta";
 function indikator(d: BasisContoh) {
   return [
     {
-      judul: "Celah UKT Rp0",
+      judul: "Kebutuhan Dana UKT Rp0",
       ikon: "graduation-cap",
       nilai: celah(d),
       catatan: "S1 reguler per tahun",
