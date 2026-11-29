@@ -6,7 +6,7 @@ import { useDetail } from "@/komponen/detail";
 import { Ikon } from "@/komponen/ikon";
 import { Kepala, useRuang } from "@/komponen/ruang-kerja";
 import { miliar, persen, rupiah } from "@/lib/format";
-import { modul, rute } from "@/lib/menu";
+import { rute } from "@/lib/menu";
 import {
   type BasisContoh,
   bebanNama,
@@ -18,6 +18,8 @@ import {
   seri,
   tahunData,
 } from "./contoh-s0";
+import { lokasi } from "./peta-kampus/lokasi";
+import { PetaTigaDimensi } from "./peta-kampus/peta";
 
 function indikator(d: BasisContoh) {
   return [
@@ -316,6 +318,26 @@ function Komposisi() {
     </section>
   );
 }
+function PratinjauKampus() {
+  const [gedung, pilihGedung] = useState(lokasi[0]);
+  return (
+    <section className="panel ring-peta" aria-labelledby="ring-peta-judul">
+      <div className="rowhead">
+        <div>
+          <h2 id="ring-peta-judul">Peta kampus 3D</h2>
+          <p>Kawasan Bulaksumur · {lokasi.length} lokasi</p>
+        </div>
+        <Link className="plain" href={rute.peta}>
+          Buka peta lengkap <Ikon nama="arrow-up-right" />
+        </Link>
+      </div>
+      <PetaTigaDimensi aktif={gedung} pilih={pilihGedung} />
+      <p className="ring-lokasi" aria-live="polite">
+        <strong>{gedung.nama}</strong> · {gedung.jenis}
+      </p>
+    </section>
+  );
+}
 export function Ringkasan() {
   const { data: d, pilihPaket, tahun } = useRuang();
   return (
@@ -329,83 +351,79 @@ export function Ringkasan() {
           Buka analisis keuangan
         </Link>
       </Kepala>
-      <Indikator />
-      <div className="dashboardgrid">
-        <Tren />
-        <Komposisi />
-      </div>
-      <div className="dashboardgrid lower">
-        <section className="panel">
-          <div className="rowhead">
-            <div>
-              <h2>Paket kebijakan</h2>
-              <p>Alternatif pendanaan menuju UKT Rp0</p>
-            </div>
-            <Link className="plain" href={rute.paket}>
-              Bandingkan <Ikon nama="arrow-right" />
-            </Link>
-          </div>
-          <div className="rows">
-            {paket.slice(0, 3).map((p, i) => (
-              <Link
-                className="listrow"
-                key={p.nama}
-                href={rute.ukt}
-                onClick={() => pilihPaket(i)}
-              >
-                <span className="left">
-                  <span className={`smicon ${p.warna}`}>
-                    <Ikon nama={p.ikon} />
-                  </span>
-                  <span>
-                    <strong>{p.nama}</strong>
-                    <small>{p.tuas}</small>
-                  </span>
-                </span>
-                <Ikon nama="caret-right" />
-              </Link>
-            ))}
-          </div>
-        </section>
-        <section className="panel">
-          <div className="rowhead">
-            <div>
-              <h2>Belanja operasional</h2>
-              <p>Realisasi per kategori</p>
-            </div>
-            <Lencana label="Resmi" />
-          </div>
-          <div className="spend">
-            {bebanNama.slice(0, 3).map((n, i) => (
-              <div key={n}>
-                <span>
-                  {n}
-                  <Angka
-                    judul={n}
-                    angka={jejakContoh(
-                      d.belanja[i],
-                      "Resmi",
-                      "Realisasi belanja konsolidasian pada halaman PDF 12.",
-                      tahun,
-                    )}
-                    labelTerpisah
-                  />
-                </span>
-                <progress aria-label={n} value={d.belanja[i]} max={d.beban} />
+      <div className="ring-depan">
+        <Indikator />
+        <div className="ring-utama">
+          <Tren />
+          <PratinjauKampus />
+        </div>
+        <div className="ring-bawah">
+          <section className="panel">
+            <div className="rowhead">
+              <div>
+                <h2>Paket kebijakan</h2>
+                <p>Alternatif pendanaan menuju UKT Rp0</p>
               </div>
-            ))}
-          </div>
-          <Link className="plain" href={rute.belanja}>
-            Rincian belanja <Ikon nama="arrow-right" />
-          </Link>
-        </section>
-        <section className="feature">
-          <h2>{modul.ukt.nama}</h2>
-          <p>Uji dampak kebijakan pada keuangan kampus.</p>
-          <Link className="btn" href={rute.ukt}>
-            Susun skenario <Ikon nama="arrow-right" />
-          </Link>
-        </section>
+              <Link className="plain" href={rute.paket}>
+                Bandingkan <Ikon nama="arrow-right" />
+              </Link>
+            </div>
+            <div className="rows">
+              {paket.slice(0, 3).map((p, i) => (
+                <Link
+                  className="listrow"
+                  key={p.nama}
+                  href={rute.ukt}
+                  onClick={() => pilihPaket(i)}
+                >
+                  <span className="left">
+                    <span className={`smicon ${p.warna}`}>
+                      <Ikon nama={p.ikon} />
+                    </span>
+                    <span>
+                      <strong>{p.nama}</strong>
+                      <small>{p.tuas}</small>
+                    </span>
+                  </span>
+                  <Ikon nama="caret-right" />
+                </Link>
+              ))}
+            </div>
+          </section>
+          <section className="panel">
+            <div className="rowhead">
+              <div>
+                <h2>Belanja operasional</h2>
+                <p>Realisasi per kategori</p>
+              </div>
+              <Lencana label="Resmi" />
+            </div>
+            <div className="spend">
+              {bebanNama.slice(0, 3).map((n, i) => (
+                <div key={n}>
+                  <span>
+                    {n}
+                    <Angka
+                      judul={n}
+                      angka={jejakContoh(
+                        d.belanja[i],
+                        "Resmi",
+                        "Realisasi belanja konsolidasian pada halaman PDF 12.",
+                        tahun,
+                      )}
+                      labelTerpisah
+                    />
+                  </span>
+                  <progress aria-label={n} value={d.belanja[i]} max={d.beban} />
+                </div>
+              ))}
+            </div>
+            <Link className="plain" href={rute.belanja}>
+              Rincian belanja <Ikon nama="arrow-right" />
+            </Link>
+          </section>
+          <Komposisi />
+        </div>
       </div>
     </>
   );

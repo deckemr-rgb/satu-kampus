@@ -6,6 +6,8 @@ Pimpinan dapat menilai celah UKT Rp0, pilihan sumber pendanaan dan konsekuensi p
 
 ## Progres · 29 November 2026
 
+- Ringkasan pimpinan menampilkan pratinjau kampus interaktif di samping tren keuangan. [Tampilan dan verifikasi](laporan/ringkasan-kampus.md)
+
 - S0. Desain dibaca, sumber dicocokkan, lingkungan diperiksa. [Spesifikasi](SPEC.md), [arsitektur](ARCHITECTURE.md), [draf instruksi proyek](AGENTS.draft.md) dan [laporan](laporan/S0.md) tersedia.
 - Atas permintaan visual pada percakapan ini, [pratinjau lokal](pratinjau/index.html) dapat dipakai untuk meninjau tata letak dan interaksi. Implementasi aplikasi Next.js dimulai di S1a.
 - ✓ S1a → ✓ S1b. Kerangka, data, konektor, snapshot, seed dan kalibrasi selesai. Tarif Profesi masih Estimasi (keputusan pemilik ditunggu).
