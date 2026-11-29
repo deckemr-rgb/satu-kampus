@@ -23,7 +23,7 @@ test("ringkasan, asal angka dan aksesibilitas", async ({ page, baseURL }) => {
   await expect(
     page.getByRole("heading", { name: "Ringkasan pimpinan" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: /^Kebutuhan Dana UKT Rp0/ }).click();
+  await page.getByRole("button", { name: /^Total Kebutuhan UKT/ }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText("Rp355.200.000.000")).toBeVisible();
   await expect(
