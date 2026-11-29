@@ -293,6 +293,7 @@ function Kalibrasi({
                       judul={b.nama}
                       angka={b.snap}
                       tampilan={b.tampil?.[0]}
+                      tampilanDetail={b.tampil?.[0]}
                       className="plain"
                     />
                   </td>
@@ -301,6 +302,7 @@ function Kalibrasi({
                       judul={`${b.nama} (resmi)`}
                       angka={b.resmi}
                       tampilan={b.tampil?.[1]}
+                      tampilanDetail={b.tampil?.[1]}
                       className="plain"
                     />
                   </td>

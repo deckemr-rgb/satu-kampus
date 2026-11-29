@@ -37,12 +37,11 @@ function ukur(baris: BarisMahasiswa[]) {
 }
 
 export async function DataAkademik({
-  searchParams,
+  parameter: q,
 }: {
-  searchParams: Parameter;
+  parameter: Awaited<Parameter>;
 }) {
   await connection();
-  const q = await searchParams;
   const db = getDb();
   const snapshot = snapshotAktif(db, "akademik");
   if (!snapshot) return <DataKosong adaSnapshot={false} />;

@@ -113,6 +113,7 @@ test("menu operasional, filter snapshot, dan tautan UKT lama", async ({
     page.getByRole("row", { name: /^Barang dan jasa/ }),
   ).toBeVisible();
   await nav.getByRole("link", { name: "Akademik & Kemahasiswaan" }).click();
+  await page.getByRole("link", { name: "Lihat rincian snapshot" }).click();
   await page.getByRole("combobox", { name: "Jenjang" }).selectOption("S1");
   await page
     .getByRole("combobox", { name: "Jalur masuk" })
@@ -133,4 +134,47 @@ test("menu operasional, filter snapshot, dan tautan UKT lama", async ({
   await expect(
     page.getByRole("heading", { name: "Perencanaan UKT Rp0" }),
   ).toBeVisible();
+});
+
+test("akademik menampilkan jumlah resmi dan rincian per jenjang", async ({
+  page,
+}) => {
+  await page.goto("/demo/akademik");
+  const resmi = page.getByRole("region", { name: "Mahasiswa aktif UGM" });
+  await expect(
+    resmi.getByText("Seluruh universitas · Desember 2025"),
+  ).toBeVisible();
+  await expect(resmi.getByText("Resmi", { exact: true })).toBeVisible();
+  await expect(
+    resmi.getByRole("row", { name: /^Sarjana \(S1\)/ }),
+  ).toContainText("35.259");
+  const jumlah = await resmi.getByRole("cell").allTextContents();
+  expect(jumlah).toHaveLength(8);
+  expect(
+    jumlah.reduce(
+      (total, nilai) => total + Number(nilai.replaceAll(".", "")),
+      0,
+    ),
+  ).toBe(60_103);
+
+  await resmi
+    .getByRole("button", { name: /^Total mahasiswa aktif UGM/ })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await expect(
+    dialog.getByText("60.103 mahasiswa", { exact: true }),
+  ).toBeVisible();
+  await expect(dialog.getByRole("link")).toHaveAttribute(
+    "href",
+    /ppid\.ugm\.ac\.id.*LAPKIN-UGM-2025-FINAL-PPID\.pdf#page=22$/,
+  );
+  await page.keyboard.press("Escape");
+  const audit = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(
+    audit.violations.filter((v) =>
+      ["serious", "critical"].includes(v.impact ?? ""),
+    ),
+  ).toEqual([]);
 });

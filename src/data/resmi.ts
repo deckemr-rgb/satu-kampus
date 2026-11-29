@@ -22,6 +22,12 @@ export const SUMBER = {
     url: "https://data.ugm.ac.id/",
     tanggal: AKSES,
   },
+  laporanKinerja2025: {
+    judul: "Laporan Kinerja UGM 2025 · halaman 2, Gambar 7",
+    url: "https://ppid.ugm.ac.id/wp-content/uploads/sites/253/2026/02/LAPKIN-UGM-2025-FINAL-PPID.pdf#page=22",
+    tanggal: "2026-11-29",
+    catatan: "Jumlah mahasiswa aktif tingkat universitas per Desember 2025.",
+  },
   laporanRektor2024: {
     judul: "Laporan Rektor UGM 2024",
     url: "https://fliphtml5.com/andjl/nwyy/Laporan_Rektor_UGM_2024/",
@@ -60,6 +66,22 @@ export const mahasiswaAktif2025: AngkaResmi<number> & { tampilan: string } = {
   tampilan: "±65 ribu",
   sumber: SUMBER.dataUgm,
 };
+
+export const mahasiswaAktifDesember2025 = {
+  nilai: 60_103,
+  periode: "Desember 2025",
+  sumber: SUMBER.laporanKinerja2025,
+  perJenjang: [
+    { jenjang: "Sarjana (S1)", jumlah: 35_259 },
+    { jenjang: "Sarjana Terapan (D4)", jumlah: 6_437 },
+    { jenjang: "Magister (S2)", jumlah: 11_236 },
+    { jenjang: "Doktor (S3)", jumlah: 3_044 },
+    { jenjang: "Profesi", jumlah: 2_364 },
+    { jenjang: "Spesialis", jumlah: 1_453 },
+    { jenjang: "Subspesialis", jumlah: 72 },
+    { jenjang: "Non-gelar", jumlah: 238 },
+  ],
+} as const;
 export const mahasiswa2023: AngkaResmi<number> = {
   nilai: 60_852,
   sumber: SUMBER.laporanRektor2024,
