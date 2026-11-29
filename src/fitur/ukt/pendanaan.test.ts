@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { beban, dataKecil, pendapatan, TA } from "@/lib/simulator/contoh.uji";
+import { hitungSubsidiSilang, opsiOperasional } from "./operasional";
 import { hitungPendanaan, ringkasMahasiswaUkt } from "./pendanaan";
 
 const data = dataKecil(
@@ -59,7 +60,12 @@ describe("perencanaan pendanaan UKT", () => {
       nonReguler: { mahasiswa: 8, ukt: 3900 },
       defisitAwal: Math.max(0, 1800 - tahun.saldoDasar),
     });
+    expect(tahun.subsidiSilang).toEqual({
+      saldo: 2100,
+      untukOperasional: 2100,
+    });
     expect(tahun.defisitAwal).toBeGreaterThan(0);
+    expect(tahun.defisitAwal).toBe(tahun.celah - tahun.saldoDasar);
     expect(tahun.opsi).toHaveLength(5);
     for (const opsi of tahun.opsi) {
       expect(opsi.defisit).toBe(
@@ -78,5 +84,32 @@ describe("perencanaan pendanaan UKT", () => {
     expect(tekanan.celah).toBe(awal.celah);
     expect(tekanan.nonReguler).toEqual(awal.nonReguler);
     expect(tekanan.defisitAwal).toBeGreaterThan(awal.defisitAwal);
+  });
+});
+
+describe("subsidi silang dan opsi tambahan untuk operasi", () => {
+  it("mengalokasikan sisa positif saja, termasuk saat dana impas atau kurang", () => {
+    expect(hitungSubsidiSilang(367_700_000_000, 745_500_000_000)).toEqual({
+      saldo: 377_800_000_000,
+      untukOperasional: 377_800_000_000,
+    });
+    expect(hitungSubsidiSilang(5, 5)).toEqual({
+      saldo: 0,
+      untukOperasional: 0,
+    });
+    expect(hitungSubsidiSilang(7, 5)).toEqual({
+      saldo: -2,
+      untukOperasional: 0,
+    });
+  });
+  it("membagi target impas tahunan dalam rupiah utuh tanpa melebihkan kebutuhan", () => {
+    expect(
+      opsiOperasional(7).map((opsi) => [opsi.belanja, opsi.penerimaan]),
+    ).toEqual([
+      [7, 0],
+      [0, 7],
+      [4, 3],
+    ]);
+    expect(opsiOperasional(0)).toEqual([]);
   });
 });

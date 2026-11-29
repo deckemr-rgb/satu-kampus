@@ -12,6 +12,7 @@ import { modul } from "@/lib/menu";
 import { muatAkademik, snapshotAktif } from "@/lib/snapshot";
 import "./sebaran-ukt.css";
 import "./pendanaan-ukt.css";
+import "./subsidi-silang.css";
 
 export const metadata = { title: modul.ukt.nama };
 

@@ -65,6 +65,9 @@ test("navigasi seluler dan alur efisiensi ke perencanaan UKT", async ({
   await expect(page).toHaveURL(/\/demo\/perencanaan-ukt$/);
   await expect(page.getByRole("slider")).toHaveValue("7");
   const proyeksi = page.getByRole("region", { name: "Proyeksi per tahun" });
+  await proyeksi
+    .getByRole("combobox", { name: "Tahun proyeksi" })
+    .selectOption("2027");
   const defisit = proyeksi.getByRole("button", {
     name: /^Defisit tanpa opsi 2027/,
   });

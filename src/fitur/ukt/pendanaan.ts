@@ -10,6 +10,7 @@ import {
   type TuasDipilih,
 } from "@/lib/simulator";
 import { faktorAkademik } from "@/lib/simulator/celah";
+import { hitungSubsidiSilang } from "./operasional";
 import { paketAwal } from "./paket";
 import {
   NAMA_PAKET_PENDANAAN,
@@ -136,6 +137,7 @@ export function hitungPendanaan(
           mahasiswa: reguler.mahasiswa + nonReguler.mahasiswa,
           ukt: reguler.ukt + nonReguler.ukt,
         },
+        subsidiSilang: hitungSubsidiSilang(h.celah.nilai, nonReguler.ukt),
         saldoDasar: h.surplusBaseline.nilai,
         celah: h.celah.nilai,
         porsiRp0: h.persenRp0.nilai,

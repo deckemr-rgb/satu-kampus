@@ -1,4 +1,4 @@
-﻿import { expect, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 test("proyeksi tahunan UKT membandingkan kelompok, defisit, dan lima opsi", async ({
   page,
@@ -40,4 +40,48 @@ test("proyeksi tahunan UKT membandingkan kelompok, defisit, dan lima opsi", asyn
   const jejak = page.getByRole("dialog");
   await expect(jejak.getByText(/IPI di luar UKT tahunan/)).toBeVisible();
   await expect(jejak.getByRole("link", { name: /Sumber data/ })).toBeVisible();
+});
+
+test("surplus subsidi silang tampil bersama alokasi operasi dan target tambahan", async ({
+  page,
+}) => {
+  await page.goto("/demo/perencanaan-ukt");
+  const keputusan = page.getByRole("region", {
+    name: /Kelayakan subsidi silang.*2030/,
+  });
+  await expect(
+    keputusan.getByText("Bisa dilaksanakan", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    keputusan.getByRole("row", { name: /Kebutuhan UKT Rp0/ }),
+  ).toContainText("Rp367,7 M");
+  await expect(
+    keputusan.getByRole("row", { name: /Kelompok subsidi silang Non/ }),
+  ).toContainText("Rp745,5 M");
+  await expect(
+    keputusan.getByRole("row", { name: /Surplus subsidi silang/ }),
+  ).toContainText("Rp377,8 M");
+  await expect(
+    keputusan.getByRole("row", { name: /Dialokasikan untuk operasional/ }),
+  ).toContainText("Rp377,8 M");
+  await keputusan.getByRole("link", { name: /opsi tambahan/ }).click();
+  await expect(page).toHaveURL(/#opsi-operasional-ukt$/);
+  const opsi = page.getByRole("region", {
+    name: /Opsi tambahan untuk defisit operasional.*2030/,
+  });
+  await expect(opsi.getByRole("article")).toHaveCount(3);
+  await expect(
+    opsi.getByRole("button", { name: /Target tambahan untuk impas/ }),
+  ).toContainText("Rp167 M");
+  await expect(
+    opsi.getByRole("article").filter({ hasText: "Gabungkan keduanya" }),
+  ).toContainText("Rp83,5 M");
+
+  await page
+    .getByRole("combobox", { name: "Tahun proyeksi" })
+    .selectOption("2027");
+  await expect(opsi).toHaveCount(0);
+  await expect(
+    page.getByRole("region", { name: /Kelayakan subsidi silang.*2027/ }),
+  ).toContainText("Surplus operasional setelah paket aktif");
 });

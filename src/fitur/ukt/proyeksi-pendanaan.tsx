@@ -7,6 +7,7 @@ import { miliar, persen, rupiah } from "@/lib/format";
 import { rute } from "@/lib/menu";
 import type { ModePeluncuran } from "@/lib/simulator";
 import { muatPendanaan } from "./aksi-pendanaan";
+import { opsiOperasional } from "./operasional";
 
 import { NAMA_PAKET_PENDANAAN, NAMA_TUAS_PENDANAAN } from "./pilihan-pendanaan";
 
@@ -109,7 +110,10 @@ export function ProyeksiPendanaan({ awal }: { awal: HasilPendanaan | null }) {
   }, [sesuai, indeks, hemat, tekan, permintaan]);
 
   const daftar = data?.mode[mode];
-  const baris = daftar?.find((h) => h.tahun === tahun) ?? daftar?.[0];
+  const baris =
+    daftar?.find((h) => h.tahun === tahun) ??
+    daftar?.find((h) => h.porsiRp0 >= 1) ??
+    daftar?.at(-1);
   const pesan =
     gagal && !sesuai
       ? "Proyeksi untuk pengaturan ini belum dapat dihitung. Periksa snapshot akademik dan keuangan, lalu coba lagi."
@@ -185,6 +189,7 @@ export function ProyeksiPendanaan({ awal }: { awal: HasilPendanaan | null }) {
           aria-busy={!sesuai && !gagal}
           hidden={!sesuai && gagal}
         >
+          <TabelSubsidiSilang data={data} baris={baris} />
           <RingkasanTahun data={data} baris={baris} />
           <section
             className="tablewrap"
@@ -238,6 +243,7 @@ export function ProyeksiPendanaan({ awal }: { awal: HasilPendanaan | null }) {
               </tbody>
             </table>
           </section>
+          <OpsiDefisitOperasional data={data} baris={baris} />
           <OpsiPendanaan baris={baris} indeks={data.pilihan.indeks} />
         </div>
       )}
@@ -246,6 +252,196 @@ export function ProyeksiPendanaan({ awal }: { awal: HasilPendanaan | null }) {
 }
 
 type Tahun = HasilPendanaan["mode"]["semuaAngkatan"][number];
+
+function TabelSubsidiSilang({
+  data,
+  baris,
+}: {
+  data: HasilPendanaan;
+  baris: Tahun;
+}) {
+  const { saldo, untukOperasional } = baris.subsidiSilang;
+  const cukup = saldo >= 0;
+  const angka = (label: string, nilai: number, rumus: string) =>
+    angkaProyeksi(data, baris.tahun, label, nilai, rumus);
+  const saldoOperasi =
+    baris.defisit > 0
+      ? "Defisit operasional"
+      : baris.saldo > 0
+        ? "Surplus operasional"
+        : "Operasional impas";
+
+  return (
+    <section className="ukt-keputusan" aria-labelledby="judul-keputusan-ukt">
+      <div className="ukt-keputusan-kepala">
+        <div>
+          <h3 id="judul-keputusan-ukt">
+            Kelayakan subsidi silang · {baris.tahun}
+          </h3>
+          <p>
+            {persen(baris.porsiRp0 * 100)} mahasiswa S1 Reguler diproyeksikan
+            membayar UKT Rp0
+          </p>
+        </div>
+        <strong className="ukt-keputusan-status" data-cukup={cukup}>
+          {cukup ? "Bisa dilaksanakan" : "Perlu tambahan dana"}
+        </strong>
+      </div>
+      <table
+        className="ukt-tabel-keputusan"
+        aria-label={`Perhitungan subsidi silang ${baris.tahun}`}
+      >
+        <thead>
+          <tr>
+            <th scope="col">Komponen</th>
+            <th scope="col">Nilai tahunan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              Kebutuhan UKT Rp0
+              <span>S1 Reguler yang masuk jadwal pembebasan</span>
+            </th>
+            <td>{angka("Kebutuhan UKT Rp0", baris.celah, rumusCelah)}</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              Kelompok subsidi silang
+              <span>Non-S1 Reguler + seluruh mahasiswa IUP</span>
+            </th>
+            <td>
+              {angka(
+                "Penerimaan kelompok subsidi silang",
+                baris.nonReguler.ukt,
+                rumusUkt,
+              )}
+            </td>
+          </tr>
+          <tr className="ukt-tabel-hasil" data-cukup={cukup}>
+            <th scope="row">
+              {saldo > 0
+                ? "Surplus subsidi silang"
+                : saldo < 0
+                  ? "Defisit subsidi silang"
+                  : "Subsidi silang impas"}
+              <span>
+                Penerimaan kelompok subsidi silang dikurangi kebutuhan UKT Rp0
+              </span>
+            </th>
+            <td>
+              {angka(
+                "Saldo subsidi silang",
+                saldo,
+                "Penerimaan UKT kelompok Non-S1 Reguler dan seluruh IUP dikurangi kebutuhan UKT Rp0 pada tahun proyeksi.",
+              )}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              Dialokasikan untuk operasional
+              <span>Sisa positif setelah kebutuhan UKT Rp0</span>
+            </th>
+            <td>
+              {angka(
+                "Alokasi untuk operasional",
+                untukOperasional,
+                "Seluruh surplus subsidi silang dialokasikan untuk operasional. Jika subsidi silang defisit atau impas, alokasi Rp0.",
+              )}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div className="ukt-keputusan-operasi" data-defisit={baris.defisit > 0}>
+        <div>
+          <strong>{saldoOperasi} setelah paket aktif</strong>
+          <p>
+            Penerimaan subsidi silang sudah tercatat dalam anggaran universitas.
+            Saldo operasi mencakup seluruh pendapatan dan beban.
+          </p>
+          {baris.defisit > 0 && (
+            <a href="#opsi-operasional-ukt">
+              Lihat opsi tambahan untuk operasional
+            </a>
+          )}
+        </div>
+        {angka(
+          "Saldo operasional setelah paket aktif",
+          baris.saldo,
+          "Saldo sebelum kebijakan dikurangi kebutuhan UKT Rp0, ditambah efisiensi dan sumber pendanaan tambahan yang terpakai pada paket aktif. Alokasi UKT hanya mengalihkan penggunaan penerimaan yang sudah tercatat.",
+        )}
+      </div>
+      <p className="ukt-keputusan-asumsi">
+        Kelayakan pada tabel memakai asumsi penerimaan UKT kelompok subsidi
+        silang dapat dialokasikan untuk kebijakan ini.
+      </p>
+    </section>
+  );
+}
+
+function OpsiDefisitOperasional({
+  data,
+  baris,
+}: {
+  data: HasilPendanaan;
+  baris: Tahun;
+}) {
+  const opsi = opsiOperasional(baris.defisit);
+  if (!opsi.length) return null;
+
+  return (
+    <section
+      className="pendanaan-opsi space"
+      aria-labelledby="judul-operasional-ukt"
+      id="opsi-operasional-ukt"
+    >
+      <div className="ukt-operasi-kepala">
+        <div>
+          <h3 id="judul-operasional-ukt">
+            Opsi tambahan untuk defisit operasional · {baris.tahun}
+          </h3>
+          <p className="hint">
+            Pilih cara mencapai impas setelah paket aktif. Nominal berikut
+            adalah target yang perlu divalidasi terhadap anggaran dan penerimaan
+            baru.
+          </p>
+        </div>
+        <div className="ukt-operasi-target">
+          <span>Target tambahan</span>
+          {angkaProyeksi(
+            data,
+            baris.tahun,
+            "Target tambahan untuk impas",
+            baris.defisit,
+            "Target pendanaan tambahan sama dengan nilai defisit setelah paket aktif.",
+          )}
+        </div>
+      </div>
+      <div className="ukt-operasi-daftar">
+        {opsi.map((rencana) => (
+          <article className="pendanaan-opsi-item" key={rencana.nama}>
+            <h4>{rencana.nama}</h4>
+            <p>{rencana.uraian}</p>
+            <dl className="ukt-operasi-nominal">
+              {rencana.belanja > 0 && (
+                <div>
+                  <dt>Target pengurangan belanja</dt>
+                  <dd>{uang(rencana.belanja)}</dd>
+                </div>
+              )}
+              {rencana.penerimaan > 0 && (
+                <div>
+                  <dt>Target penerimaan bersih</dt>
+                  <dd>{uang(rencana.penerimaan)}</dd>
+                </div>
+              )}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function RingkasanTahun({
   data,
