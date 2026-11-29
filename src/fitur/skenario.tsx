@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Angka, jejakContoh, Lencana } from "@/komponen/angka";
 import { useDetail } from "@/komponen/detail";
 import { Ikon } from "@/komponen/ikon";
-import { Kepala, useRuang } from "@/komponen/ruang-kerja";
+import { Kepala, PilihanTahunBuku, useRuang } from "@/komponen/ruang-kerja";
 import { miliar, persen, rupiah } from "@/lib/format";
 import { modul, rute } from "@/lib/menu";
 import { bebanNama, celah, laporan, paket, proyeksi } from "./contoh-s0";
@@ -44,7 +44,7 @@ function Asumsi() {
     </button>
   );
 }
-export function PerencanaanUKT() {
+export function PerencanaanUKT({ children }: { children: ReactNode }) {
   const { tahun, data, hemat, setHemat, indeks, pilihPaket, tekan, setTekan } =
       useRuang(),
     p = paket[indeks];
@@ -55,16 +55,24 @@ export function PerencanaanUKT() {
       <Kepala
         judul={modul.ukt.nama}
         teks="Bandingkan dampak pembebasan UKT bagi mahasiswa S1 reguler."
+        pilihTahun={false}
       >
+        <a href="#asumsi-ukt" className="btn">
+          Asumsi skenario
+        </a>
         <Link href={rute.paket} className="btn primary">
           <Ikon nama="scales" />
           Bandingkan paket
         </Link>
       </Kepala>
-      <section className="panel">
+      {children}
+      <section className="panel space" id="asumsi-ukt">
         <div className="rowhead">
           <h2>Asumsi skenario</h2>
-          <Lencana label="Asumsi" />
+          <div className="actions">
+            <PilihanTahunBuku />
+            <Lencana label="Asumsi" />
+          </div>
         </div>
         <div className="controls">
           <label>
@@ -102,10 +110,10 @@ export function PerencanaanUKT() {
         </div>
         <Asumsi />
       </section>
-      <section className="panel space">
+      <section className="panel space" aria-labelledby="judul-proyeksi-ukt">
         <div className="rowhead">
           <div>
-            <h2>Proyeksi per tahun</h2>
+            <h2 id="judul-proyeksi-ukt">Proyeksi per tahun</h2>
             <p>{p.nama} · dalam miliar rupiah</p>
           </div>
           <Lencana label="Simulasi" />

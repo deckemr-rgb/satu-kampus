@@ -196,6 +196,23 @@ export function RuangKerja({ children }: { children: ReactNode }) {
     </PenyediaDetail>
   );
 }
+export function PilihanTahunBuku() {
+  const { tahun, setTahun } = useRuang();
+  return (
+    <label className="yearbox">
+      <Ikon nama="calendar-blank" />
+      <select
+        aria-label="Tahun buku"
+        value={tahun}
+        onChange={(e) => setTahun(Number(e.target.value) as TahunBuku)}
+      >
+        <option value={2024}>Tahun 2024</option>
+        <option value={2023}>Tahun 2023</option>
+      </select>
+      <Ikon nama="caret-down" />
+    </label>
+  );
+}
 export function Kepala({
   judul,
   teks,
@@ -207,7 +224,6 @@ export function Kepala({
   children?: ReactNode;
   pilihTahun?: boolean;
 }) {
-  const { tahun, setTahun } = useRuang();
   return (
     <div className="head">
       <div>
@@ -215,20 +231,7 @@ export function Kepala({
         <p className="sub">{teks}</p>
       </div>
       <div className="actions">
-        {pilihTahun && (
-          <label className="yearbox">
-            <Ikon nama="calendar-blank" />
-            <select
-              aria-label="Tahun buku"
-              value={tahun}
-              onChange={(e) => setTahun(Number(e.target.value) as TahunBuku)}
-            >
-              <option value={2024}>Tahun 2024</option>
-              <option value={2023}>Tahun 2023</option>
-            </select>
-            <Ikon nama="caret-down" />
-          </label>
-        )}
+        {pilihTahun && <PilihanTahunBuku />}
         {children}
       </div>
     </div>

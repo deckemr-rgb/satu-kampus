@@ -64,7 +64,12 @@ test("navigasi seluler dan alur efisiensi ke perencanaan UKT", async ({
     .click();
   await expect(page).toHaveURL(/\/demo\/perencanaan-ukt$/);
   await expect(page.getByRole("slider")).toHaveValue("7");
-  const baris = page.locator("tbody tr").first().locator("td").nth(2);
+  const baris = page
+    .getByRole("region", { name: "Proyeksi per tahun" })
+    .locator("tbody tr")
+    .first()
+    .locator("td")
+    .nth(2);
   const awal = (await baris.textContent()) ?? "";
   await page.getByRole("checkbox").check();
   await expect(baris).not.toHaveText(awal);

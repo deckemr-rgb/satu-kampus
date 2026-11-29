@@ -1,0 +1,384 @@
+.ukt-sebaran {
+  --ukt-biru: #30679f;
+  --ukt-emas: #b9852a;
+  --ukt-garis: #d9e3eb;
+  min-width: 0;
+  padding: 17px;
+  scroll-margin-top: 69px;
+}
+
+#asumsi-ukt {
+  scroll-margin-top: 69px;
+}
+
+.ukt-sebaran-kepala,
+.ukt-sebaran-judul {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ukt-sebaran-kepala {
+  justify-content: space-between;
+}
+
+.ukt-sebaran-judul h2 {
+  margin-bottom: 2px;
+}
+
+.ukt-ikon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 39px;
+  height: 39px;
+  border: 1px solid #dce8ef;
+  border-radius: 8px;
+  background: #edf4fa;
+  color: #235681;
+}
+
+.ukt-filter {
+  display: flex;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  align-items: end;
+  margin-top: 15px;
+}
+
+.ukt-filter label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: #48647b;
+  font-size: 11px;
+}
+
+.ukt-filter select {
+  min-width: 0;
+  width: 100%;
+  min-height: 35px;
+  color: #173a56;
+  background: #fff;
+  border: 1px solid #cbdce7;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.ukt-filter label:nth-child(2) {
+  flex: 0 1 282px;
+}
+
+.ukt-filter-jenis {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  flex-wrap: wrap;
+  padding: 2px;
+  margin: 0;
+  border: 1px solid var(--ukt-garis);
+  border-radius: 7px;
+  background: #f2f6f9;
+}
+
+.ukt-filter-jenis button {
+  padding: 4px 8px;
+  min-height: 29px;
+  color: #345973;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.ukt-filter-jenis button:where(:hover) {
+  background: #e0ebf4;
+}
+
+.ukt-filter-jenis button:where([aria-pressed="true"]) {
+  background: #244b6b;
+  color: #fff;
+}
+
+.ukt-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 17px;
+  padding-block: 12px;
+  color: #3d5870;
+  font-size: 11px;
+}
+
+.ukt-legenda i,
+.ukt-angka-kartu i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 3px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.ukt-sebaran [data-jenis="reguler"] {
+  background: var(--ukt-biru);
+}
+
+.ukt-sebaran [data-jenis="lain"] {
+  background: var(--ukt-emas);
+}
+
+.ukt-peta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(205px, 0.28fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ukt-peta-stage {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--ukt-garis);
+  border-radius: 8px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 46% 31%,
+    #fff 5%,
+    #f3f7fb 78%,
+    #edf3f8
+  );
+}
+
+.ukt-peta-stage canvas {
+  display: block;
+  width: 100%;
+  height: clamp(310px, 40vh, 430px);
+  touch-action: pan-y;
+}
+
+.ukt-peta-label,
+.ukt-peta-kaki {
+  color: #45627a;
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.ukt-peta-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  background: #fff;
+  border: 1px solid #dce6ed;
+  border-radius: 5px;
+  font-weight: 650;
+}
+
+.ukt-peta-kaki {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 0 9px 7px;
+}
+
+.ukt-rincian {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--ukt-garis);
+  border-radius: 8px;
+  background: #f8fafc;
+  scroll-margin-top: 69px;
+}
+
+.ukt-rincian-atas p {
+  color: #4f697c;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.ukt-rincian-atas h3 {
+  margin-top: 4px;
+  color: #163953;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.ukt-rincian-atas span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #4e687d;
+}
+
+.ukt-rincian-angka {
+  display: grid;
+  gap: 5px;
+}
+
+.ukt-angka-kartu {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid #dfe8ef;
+  border-radius: 6px;
+  background: #fff;
+  text-align: left;
+  color: #31536a;
+  font-size: 10px;
+}
+
+.ukt-angka-kartu:where(:hover) {
+  border-color: #94afc4;
+}
+
+.ukt-angka-kartu strong {
+  font-size: 15px;
+  color: #143852;
+  font-variant-numeric: tabular-nums;
+}
+
+.ukt-rincian .plain {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: start;
+}
+
+.ukt-rincian-tautan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.ukt-matriks {
+  margin-top: 13px;
+  scroll-margin-top: 69px;
+}
+
+.ukt-matriks-kepala {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  margin-bottom: 4px;
+}
+
+.ukt-matriks-kepala h3 {
+  font-size: 14px;
+}
+
+.ukt-matriks-kepala p {
+  color: #49667c;
+  font-size: 11px;
+}
+
+.ukt-matriks table {
+  width: auto;
+  min-width: min(100%, 340px);
+}
+
+.ukt-matriks th,
+.ukt-matriks td {
+  padding: 2px 3px;
+  font-size: 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.ukt-matriks th[scope="row"],
+.ukt-matriks th:first-child {
+  min-width: 105px;
+  text-align: left;
+  background: #fff;
+}
+
+.ukt-matriks th[scope="col"] {
+  height: 22px;
+}
+
+.ukt-sel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  min-width: 32px;
+  min-height: 27px;
+  padding-inline: 4px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+.ukt-sel:where([aria-pressed="true"], :hover) {
+  border-color: #6286a5;
+  background: #eef4f8;
+}
+
+.ukt-sel i {
+  display: block;
+  width: 9px;
+  height: 11px;
+  background: #ebeff4;
+  border-radius: 2px;
+  opacity: var(--ukt-intensitas, 1);
+}
+
+.ukt-sel i[data-kosong="true"] {
+  background: #e5ecf1;
+  opacity: 1;
+}
+
+.ukt-tanpa-data {
+  color: #627b90;
+}
+
+.ukt-catatan {
+  color: #49667c;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.ukt-angka-teks {
+  color: #264e6d;
+  font-weight: 700;
+  text-decoration: underline;
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  .ukt-peta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ukt-rincian-angka {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr));
+  }
+  .ukt-peta-stage canvas {
+    height: 350px;
+  }
+}
+
+@media (max-width: 550px) {
+  .ukt-sebaran {
+    padding: 11px;
+  }
+  .ukt-peta-stage canvas {
+    height: 242px;
+  }
+  .ukt-matriks th[scope="row"],
+  .ukt-matriks th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+  .ukt-peta-kaki {
+    font-size: 9px;
+  }
+}
