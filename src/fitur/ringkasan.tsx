@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { mahasiswaAktifDesember2025 } from "@/data/resmi";
 import { Angka, jejakContoh, type LabelAngka, Lencana } from "@/komponen/angka";
 import { useDetail } from "@/komponen/detail";
 import { Ikon } from "@/komponen/ikon";
@@ -11,7 +12,6 @@ import {
   type BasisContoh,
   bebanNama,
   bulan,
-  celah,
   paket,
   palette,
   posNama,
@@ -23,14 +23,6 @@ import { PetaTigaDimensi } from "./peta-kampus/peta";
 
 function indikator(d: BasisContoh) {
   return [
-    {
-      judul: "Total Kebutuhan UKT",
-      ikon: "graduation-cap",
-      nilai: celah(d),
-      catatan: "S1 reguler per tahun",
-      label: "Simulasi",
-      rumus: `2 × ((${d.reguler} mahasiswa − ${d.kip} penerima KIP) × ${rupiah(d.tarif)} + ${d.kip} × ${rupiah(d.tarifKip)}). IUP dikecualikan.`,
-    },
     {
       judul: "Surplus operasional",
       ikon: "trend-up",
@@ -67,8 +59,37 @@ function indikator(d: BasisContoh) {
 }
 function Indikator() {
   const { data, tahun } = useRuang();
+  const mahasiswa = mahasiswaAktifDesember2025;
+  const jumlahMahasiswa = new Intl.NumberFormat("id-ID").format(
+    mahasiswa.nilai,
+  );
   return (
     <section className="kpis" aria-label="Indikator utama">
+      <Angka
+        judul="Mahasiswa Aktif UGM"
+        angka={{
+          nilai: mahasiswa.nilai,
+          label: "Resmi",
+          rumus:
+            "Total mahasiswa aktif seluruh jenjang yang tercantum pada Gambar 7.",
+          sumber: mahasiswa.sumber,
+          snapshot: `Cakupan universitas · ${mahasiswa.periode}`,
+        }}
+        tampilan={`${jumlahMahasiswa} mahasiswa`}
+        tampilanDetail={`${jumlahMahasiswa} mahasiswa`}
+        className="kpi main"
+        labelTerpisah
+      >
+        <span className="khead">
+          <span className="kicon">
+            <Ikon nama="graduation-cap" />
+          </span>
+          <Lencana label="Resmi" />
+        </span>
+        <span className="kname">Mahasiswa Aktif UGM</span>
+        <span className="value">{jumlahMahasiswa}</span>
+        <span className="note">Seluruh jenjang · {mahasiswa.periode}</span>
+      </Angka>
       {indikator(data).map((k, i) => {
         const history = [
           indikator(tahunData[2023])[i].nilai,
@@ -79,7 +100,7 @@ function Indikator() {
             key={k.judul}
             judul={k.judul}
             angka={jejakContoh(k.nilai, k.label, k.rumus, tahun)}
-            className={`kpi ${i === 0 ? "main" : ""}`}
+            className="kpi"
             labelTerpisah
           >
             <span className="khead">

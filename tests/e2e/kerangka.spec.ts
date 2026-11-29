@@ -23,14 +23,22 @@ test("ringkasan, asal angka dan aksesibilitas", async ({ page, baseURL }) => {
   await expect(
     page.getByRole("heading", { name: "Ringkasan pimpinan" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: /^Total Kebutuhan UKT/ }).click();
+  const mahasiswa = page.getByRole("button", { name: /^Mahasiswa Aktif UGM/ });
+  await mahasiswa.click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByText("Rp355.200.000.000")).toBeVisible();
+  await expect(
+    dialog.getByText("60.103 mahasiswa", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: /Laporan Kinerja UGM 2025/ }),
+  ).toBeVisible();
   await expect(
     dialog.getByRole("heading", { name: "Cara angka ini dihitung" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByLabel("Tahun buku").selectOption("2023");
+  await expect(mahasiswa).toContainText("60.103");
+  await expect(mahasiswa).toContainText("Desember 2025");
   await page.getByRole("button", { name: /^Surplus operasional/ }).click();
   await expect(dialog.getByText("Rp31.885.053.679")).toBeVisible();
   await expect(dialog.getByRole("link")).toHaveAttribute(
