@@ -14,6 +14,7 @@ Pimpinan dapat menilai celah UKT Rp0, pilihan sumber pendanaan dan konsekuensi p
 - Tampilan utama Akademik menggunakan jumlah mahasiswa aktif dari Laporan Kinerja UGM 2025. [Sumber dan verifikasi data mahasiswa](laporan/mahasiswa-resmi.md)
 - Peta Kampus 3D menampilkan 21 lokasi interaktif dengan panel fakultas dan rektorat. [Cakupan, data, dan verifikasi peta](laporan/peta-kampus.md)
 - Perencanaan UKT Rp0 menampilkan sebaran tarif per fakultas dengan balok 3D, matriks 2D, dan rincian sumber. [Metode dan verifikasi sebaran UKT](laporan/sebaran-ukt.md)
+- Proyeksi tahunan UKT Rp0 membandingkan mahasiswa dan penerimaan UKT S1 Reguler dengan kelompok lain termasuk seluruh IUP, lalu menguji lima opsi pendanaan pada jadwal yang sama. [Metode dan verifikasi proyeksi](laporan/pendanaan-ukt.md)
 - S3 → S4. Hubungkan operasional dan ringkasan, lalu kurasi sedikitnya 15 sumber pendanaan dan cegah hitung ganda.
 - S5 → S6. Pasang AI simulasi dan penjaga angka, otorisasi, audit, CSP, dan konektor tiruan.
 - S7 → S8. Ukur aksesibilitas, waktu hitung, cetak serta alur rapat. Tambahkan modul P1 dan P2.

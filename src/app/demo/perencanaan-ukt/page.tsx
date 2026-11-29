@@ -2,12 +2,16 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { lokasi } from "@/fitur/peta-kampus/lokasi";
 import { PerencanaanUKT } from "@/fitur/skenario";
+import { muatPendanaan } from "@/fitur/ukt/aksi-pendanaan";
+import { PILIHAN_PENDANAAN_AWAL } from "@/fitur/ukt/pilihan-pendanaan";
+import { ProyeksiPendanaan } from "@/fitur/ukt/proyeksi-pendanaan";
 import { susunSebaranUKT } from "@/fitur/ukt/sebaran";
 import { SebaranUkt } from "@/fitur/ukt/sebaran-ukt";
 import { getDb } from "@/lib/db";
 import { modul } from "@/lib/menu";
 import { muatAkademik, snapshotAktif } from "@/lib/snapshot";
 import "./sebaran-ukt.css";
+import "./pendanaan-ukt.css";
 
 export const metadata = { title: modul.ukt.nama };
 
@@ -43,9 +47,23 @@ async function PetaSebaranUkt() {
   );
 }
 
+async function DataProyeksi() {
+  await connection();
+  const awal = await muatPendanaan(PILIHAN_PENDANAAN_AWAL);
+  return <ProyeksiPendanaan awal={awal} />;
+}
+
 export default function HalamanPerencanaanUkt() {
   return (
-    <PerencanaanUKT>
+    <PerencanaanUKT
+      proyeksi={
+        <Suspense
+          fallback={<p className="panel">Memuat proyeksi pendanaan…</p>}
+        >
+          <DataProyeksi />
+        </Suspense>
+      }
+    >
       <Suspense fallback={<p className="panel">Memuat peta sebaran UKT…</p>}>
         <PetaSebaranUkt />
       </Suspense>

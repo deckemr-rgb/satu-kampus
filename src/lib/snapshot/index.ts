@@ -297,15 +297,18 @@ export function muatKeuangan(db: Db, snapshotId: string): IsiKeuangan {
 }
 
 /** DataBasis dari snapshot aktif kedua domain, beserta id snapshot yang dipakai. */
-export function muatDataBasis(
-  db: Db,
-): { data: DataBasis; snapshotIds: string[] } | null {
+export function muatDataBasis(db: Db): {
+  data: DataBasis;
+  snapshotIds: string[];
+  labelSnapshot: Record<Domain, Label>;
+} | null {
   const a = snapshotAktif(db, "akademik");
   const k = snapshotAktif(db, "keuangan");
   if (!a || !k) return null;
   return {
     data: { ...muatAkademik(db, a.id), ...muatKeuangan(db, k.id) },
     snapshotIds: [a.id, k.id],
+    labelSnapshot: { akademik: a.label, keuangan: k.label },
   };
 }
 

@@ -1,0 +1,290 @@
+.pendanaan {
+  min-width: 0;
+}
+
+.pendanaan-filter {
+  gap: 12px;
+  padding: 0;
+}
+
+.pendanaan-filter label {
+  display: grid;
+  gap: 5px;
+}
+
+.pendanaan-filter select {
+  min-height: 36px;
+  color: var(--ink);
+}
+
+.pendanaan-isi,
+.pendanaan-rincian,
+.pendanaan-opsi {
+  display: grid;
+  min-width: 0;
+  gap: 15px;
+}
+
+.pendanaan-isi {
+  gap: 24px;
+}
+
+.pendanaan-isi[hidden] {
+  display: none;
+}
+
+.pendanaan-isi[aria-busy="true"] {
+  opacity: 0.66;
+}
+
+.pendanaan :is(h3, h4) {
+  margin: 0;
+}
+
+.pendanaan-kelompok,
+.pendanaan-jembatan,
+.pendanaan-daftar {
+  display: grid;
+  gap: 10px;
+}
+
+.pendanaan-kelompok {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 206px), 1fr));
+}
+
+.pendanaan-kartu {
+  --aksen: #446079;
+  --latar: #f4f7fa;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px;
+  background: var(--latar);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--aksen);
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.pendanaan-reguler {
+  --aksen: #175b95;
+  --latar: #eff6fc;
+}
+
+.pendanaan-lain {
+  --aksen: #866018;
+  --latar: #fff8e9;
+}
+
+.pendanaan-kartu .pendanaan-keterangan {
+  margin: 0;
+  color: var(--aksen);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pendanaan-kartu h4 {
+  font-size: 15px;
+}
+
+.pendanaan :is(dl, dd) {
+  margin: 0;
+}
+
+.pendanaan-kartu dl {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+}
+
+.pendanaan-kartu dt,
+.pendanaan-opsi-angka span {
+  font-size: 12px;
+}
+
+.pendanaan-kartu button,
+.pendanaan-jembatan button {
+  display: inline-block;
+  border: none;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  font-size: clamp(17px, 1.7vw, 25px);
+  font-weight: 700;
+  text-decoration: underline dotted #7991a3;
+  text-underline-offset: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pendanaan-kartu .pendanaan-iup {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid #e4d7ba;
+  font-size: 12px;
+}
+
+.pendanaan-jembatan {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 162px), 1fr));
+}
+
+.pendanaan-jembatan > div {
+  background: #f7f9fa;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.pendanaan-jembatan > [data-defisit="true"] {
+  background: #fff6f3;
+}
+
+.pendanaan-jembatan h4 {
+  font-size: 12px;
+}
+
+.pendanaan-jembatan p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.pendanaan-table {
+  min-width: 640px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pendanaan-table tr[data-aktif="true"] > * {
+  background: #edf5fb;
+}
+
+.pendanaan-table td button {
+  color: inherit;
+  padding: 4px 0;
+  text-decoration: underline dotted #7991a3;
+  text-underline-offset: 3px;
+}
+
+.pendanaan-table tbody th {
+  padding: 4px 8px;
+}
+
+.pendanaan-tahun {
+  min-height: 32px;
+  padding: 4px 8px;
+  color: #144c79;
+  font-weight: 700;
+  background: white;
+  border: 1px solid #bbcbd8;
+  border-radius: 5px;
+}
+
+.pendanaan-opsi {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  scroll-margin-top: 90px;
+}
+
+.pendanaan-opsi .pendanaan-status {
+  margin-bottom: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pendanaan-daftar {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  align-items: start;
+}
+
+.pendanaan-opsi-item {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 8px;
+}
+
+.pendanaan-opsi-item[data-aktif="true"] {
+  border-color: #7c9bb6;
+  background: #f5f9fc;
+}
+
+.pendanaan-opsi-item h4 span,
+.pendanaan-opsi-item p,
+.pendanaan-opsi-item details {
+  font-size: 12px;
+}
+
+.pendanaan-opsi-item p {
+  margin-bottom: 0;
+}
+
+.pendanaan-opsi-angka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 95px), 1fr));
+  gap: 5px;
+}
+
+.pendanaan-opsi-angka div {
+  display: grid;
+}
+
+.pendanaan-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.pendanaan-meter progress {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  block-size: 7px;
+  border: 0;
+  border-radius: 6px;
+  background: #e1e9ed;
+}
+
+.pendanaan-meter progress::-webkit-progress-bar {
+  border-radius: 6px;
+  background: #e1e9ed;
+}
+
+.pendanaan-meter progress::-webkit-progress-value {
+  border-radius: 6px;
+  background: #18706b;
+}
+
+.pendanaan-meter progress::-moz-progress-bar {
+  border-radius: 6px;
+  background: #18706b;
+}
+
+.pendanaan-opsi-item summary {
+  cursor: pointer;
+  color: #174b70;
+  font-weight: 600;
+}
+
+.pendanaan-opsi-item details dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.pendanaan-opsi-item details dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .pendanaan .rowhead {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pendanaan-kelompok {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  }
+}

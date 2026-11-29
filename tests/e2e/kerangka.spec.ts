@@ -64,16 +64,24 @@ test("navigasi seluler dan alur efisiensi ke perencanaan UKT", async ({
     .click();
   await expect(page).toHaveURL(/\/demo\/perencanaan-ukt$/);
   await expect(page.getByRole("slider")).toHaveValue("7");
-  const baris = page
-    .getByRole("region", { name: "Proyeksi per tahun" })
-    .locator("tbody tr")
-    .first()
-    .locator("td")
-    .nth(2);
-  const awal = (await baris.textContent()) ?? "";
+  const proyeksi = page.getByRole("region", { name: "Proyeksi per tahun" });
+  const defisit = proyeksi.getByRole("button", {
+    name: /^Defisit tanpa opsi 2027/,
+  });
+  const awal = (await defisit.textContent()) ?? "";
   await page.getByRole("checkbox").check();
-  await expect(baris).not.toHaveText(awal);
-  await page.getByRole("link", { name: "Bandingkan paket" }).click();
+  await expect(defisit).not.toHaveText(awal);
+  await page.getByRole("link", { name: "Lihat opsi pendanaan" }).click();
+  await expect(page).toHaveURL(/#opsi-penutup-ukt$/);
+  await expect(
+    proyeksi.getByRole("heading", { name: /Opsi penutup defisit/ }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.goto("/demo/paket");
   await expect(page.getByRole("link", { name: "Uji paket" })).toHaveCount(5);
   expect(
     await page.evaluate(

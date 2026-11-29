@@ -6,10 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Angka, jejakContoh, Lencana } from "@/komponen/angka";
 import { useDetail } from "@/komponen/detail";
 import { Ikon } from "@/komponen/ikon";
-import { Kepala, PilihanTahunBuku, useRuang } from "@/komponen/ruang-kerja";
+import { Kepala, useRuang } from "@/komponen/ruang-kerja";
 import { miliar, persen, rupiah } from "@/lib/format";
 import { modul, rute } from "@/lib/menu";
 import { bebanNama, celah, laporan, paket, proyeksi } from "./contoh-s0";
+import { NAMA_PAKET_PENDANAAN } from "./ukt/pilihan-pendanaan";
 
 function Asumsi() {
   const { tahun, data } = useRuang(),
@@ -44,35 +45,38 @@ function Asumsi() {
     </button>
   );
 }
-export function PerencanaanUKT({ children }: { children: ReactNode }) {
-  const { tahun, data, hemat, setHemat, indeks, pilihPaket, tekan, setTekan } =
-      useRuang(),
-    p = paket[indeks];
-  const semua = proyeksi(data, p, false, hemat, tekan),
-    baru = proyeksi(data, p, true, hemat, tekan);
+export function PerencanaanUKT({
+  children,
+  proyeksi,
+}: {
+  children: ReactNode;
+  proyeksi: ReactNode;
+}) {
+  const { hemat, setHemat, indeks, pilihPaket, tekan, setTekan } = useRuang();
   return (
     <>
       <Kepala
         judul={modul.ukt.nama}
-        teks="Bandingkan dampak pembebasan UKT bagi mahasiswa S1 reguler."
+        teks="Bandingkan dampak pembebasan UKT bagi mahasiswa S1 Reguler."
         pilihTahun={false}
       >
         <a href="#asumsi-ukt" className="btn">
           Asumsi skenario
         </a>
-        <Link href={rute.paket} className="btn primary">
+        <a href="#opsi-penutup-ukt" className="btn primary">
           <Ikon nama="scales" />
-          Bandingkan paket
-        </Link>
+          Lihat opsi pendanaan
+        </a>
       </Kepala>
       {children}
-      <section className="panel space" id="asumsi-ukt">
+      <section
+        className="panel space"
+        id="asumsi-ukt"
+        aria-labelledby="judul-asumsi-ukt"
+      >
         <div className="rowhead">
-          <h2>Asumsi skenario</h2>
-          <div className="actions">
-            <PilihanTahunBuku />
-            <Lencana label="Asumsi" />
-          </div>
+          <h2 id="judul-asumsi-ukt">Asumsi skenario</h2>
+          <Lencana label="Asumsi" />
         </div>
         <div className="controls">
           <label>
@@ -81,9 +85,9 @@ export function PerencanaanUKT({ children }: { children: ReactNode }) {
               value={indeks}
               onChange={(e) => pilihPaket(Number(e.target.value))}
             >
-              {paket.map((p, i) => (
-                <option value={i} key={p.nama}>
-                  {p.nama}
+              {NAMA_PAKET_PENDANAAN.map((nama, i) => (
+                <option value={i} key={nama}>
+                  {nama}
                 </option>
               ))}
             </select>
@@ -108,96 +112,16 @@ export function PerencanaanUKT({ children }: { children: ReactNode }) {
             Kontrak turun 20%
           </label>
         </div>
-        <Asumsi />
-      </section>
-      <section className="panel space" aria-labelledby="judul-proyeksi-ukt">
-        <div className="rowhead">
-          <div>
-            <h2 id="judul-proyeksi-ukt">Proyeksi per tahun</h2>
-            <p>{p.nama} · dalam miliar rupiah</p>
-          </div>
-          <Lencana label="Simulasi" />
-        </div>
-        <div className="tablewrap">
-          <table>
-            <thead>
-              <tr>
-                <th rowSpan={2}>Tahun</th>
-                <th colSpan={3}>Semua angkatan</th>
-                <th colSpan={3}>Mulai angkatan baru</th>
-              </tr>
-              <tr>
-                {["semua", "baru"].flatMap((mode) =>
-                  ["Celah", "Surplus / defisit", "Cadangan"].map((n) => (
-                    <th key={mode + n}>{n}</th>
-                  )),
-                )}
-              </tr>
-            </thead>
-            <tbody>
-              {semua.map((v, i) => (
-                <tr key={v.tahun}>
-                  <td>{v.tahun}</td>
-                  {[
-                    { h: v, mode: "Semua angkatan" },
-                    { h: baru[i], mode: "Angkatan baru" },
-                  ].flatMap(({ h, mode }) =>
-                    (
-                      [
-                        [
-                          "Celah",
-                          h.butuh,
-                          "Proporsi pembebasan × celah UKT penuh.",
-                        ],
-                        [
-                          "Surplus / defisit",
-                          h.akhir,
-                          "Surplus baseline − celah + pendanaan tambahan yang terpakai.",
-                        ],
-                        [
-                          "Cadangan",
-                          h.cadangan,
-                          "Cadangan sebelumnya + surplus akhir tahun.",
-                        ],
-                      ] as const
-                    ).map(([nama, n, rumus]) => (
-                      <td
-                        key={mode + String(nama)}
-                        className={n < 0 ? "negative" : ""}
-                      >
-                        <Angka
-                          judul={`${nama} ${v.tahun} · ${mode}`}
-                          angka={jejakContoh(
-                            n,
-                            "Simulasi",
-                            rumus +
-                              " Paket " +
-                              p.nama +
-                              ", efisiensi " +
-                              hemat +
-                              "%.",
-                            tahun,
-                          )}
-                          tampilan={(n / 1e9).toLocaleString("id-ID", {
-                            maximumFractionDigits: 1,
-                          })}
-                          labelTerpisah
-                        />
-                      </td>
-                    )),
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
         <p className="hint">
-          Nilai negatif menunjukkan defisit atau cadangan yang habis.
+          Paket menentukan jadwal pembebasan kelompok UKT 3–6. Cakupan angkatan
+          dan tahun tinjauan dapat dipilih di bawah.
         </p>
       </section>
+      {proyeksi}
     </>
   );
 }
+
 export function Banding() {
   const { data, pilihPaket, tahun } = useRuang();
   return (
